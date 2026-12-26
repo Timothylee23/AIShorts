@@ -13,13 +13,14 @@ from scipy.signal import resample_poly
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.path.join(ROOT, ".models")
 SR = 48000
-SAY = lambda s: s.replace("1980", "nineteen eighty")  # spoken forms the voice would misread
+SAY = lambda s: s.replace("1980", "nineteen eighty").replace("1904", "nineteen oh four").replace("1967", "nineteen sixty-seven").replace("1955", "nineteen fifty-five").replace("St. Louis", "Saint Louis")  # spoken forms the voice would misread
 
 ap = argparse.ArgumentParser()
 ap.add_argument("dir")
 ap.add_argument("--voice", default="am_fenrir")
 ap.add_argument("--speed", type=float, default=1.2)
 ap.add_argument("--gap", type=float, default=0.12)
+ap.add_argument("--align", action="store_true", help="keep the existing voice.wav + lines.json, only redo words.json")
 a = ap.parse_args()
 
 md = open(os.path.join(a.dir, "SCRIPT.md"), encoding="utf-8").read()
@@ -27,24 +28,57 @@ lines = [l.strip() for l in md.split("## Voice-over", 1)[1].split("\n## ", 1)[0]
 
 # ---- speech: one take per line, silence trimmed, fixed gap between lines
 tts = Kokoro(os.path.join(MODELS, "kokoro-v1.0.onnx"), os.path.join(MODELS, "voices-v1.0.bin"))
-parts, spans, t = [], [], 0.0
-for i, line in enumerate(lines):
-    x, sr = tts.create(SAY(line), voice=a.voice, speed=a.speed, trim=False, lang="en-gb" if a.voice[0] == "b" else "en-us")
-    x = resample_poly(np.asarray(x, np.float64), SR, sr)
+LANG = "en-gb" if a.voice[0] == "b" else "en-us"
+# The voice swallows short unstressed words at the start of a line ("The lake..."), so try firmer
+# pronunciations of them and keep the one whose first word is clearly audible.
+FIRM = {"the": ["ðˌʌ", "ðˈʌ"], "a": ["ˌʌ", "ˈʌ"], "it's": ["ˌɪts", "ˈɪts"], "and": ["ˌænd", "ˈænd"], "his": ["hˌɪz", "hˈɪz"], "in": ["ˌɪn", "ˈɪn"], "there's": ["ðˌɛɹz", "ðˈɛɹz"]}
+
+
+def trimmed(x):
     loud = np.flatnonzero(np.abs(x) > 0.002)
-    x = x[max(0, loud[0] - int(0.05 * SR)): loud[-1] + int(0.08 * SR)]
-    n = int(0.005 * SR)
-    x[:n] *= np.linspace(0, 1, n)
-    x[-n:] *= np.linspace(1, 0, n)
-    spans.append({"text": line, "s": round(t, 3), "e": round(t + len(x) / SR, 3)})
-    parts += [x, np.zeros(int(a.gap * SR))]
-    t += len(x) / SR + int(a.gap * SR) / SR
-y = np.concatenate(parts[:-1])
-y *= 0.89 / np.abs(y).max()
+    return x[max(0, loud[0] - int(0.05 * SR)): loud[-1] + int(0.08 * SR)]
+
+
+def onset(x):
+    """level of the first word: mean of 20 ms frames from 40 to 180 ms, relative to the line's loud frames"""
+    f = int(0.02 * SR); r = np.array([np.sqrt(np.mean(x[i:i + f] ** 2)) for i in range(0, len(x) - f, f)])
+    return r[2:9].mean() / np.percentile(r, 80)
+
+
+def speak(line):
+    text = SAY(line)
+    make = lambda s, ph, sp: trimmed(resample_poly(np.asarray(tts.create(s, voice=a.voice, speed=sp, trim=False, lang=LANG, is_phonemes=ph)[0], np.float64), SR, 24000))
+    x = make(text, False, a.speed)
+    first = text.split()[0].lower()
+    if first not in FIRM: return x
+    best, tried = (onset(x), "plain", x), []
+    ph = tts.tokenizer.phonemize(text, LANG).split(" ", 1)
+    for sp in (a.speed, a.speed * 0.95):
+        for f in FIRM[first]:
+            y = make(f + " " + ph[1], True, sp); tried.append((onset(y), f"{f} @{sp:.2f}", y))
+    new = max(tried, key=lambda q: q[0]); best = max(best, new, key=lambda q: q[0])
+    print(f"  opening '{first}': plain {onset(x):.2f} -> {best[1]} {best[0]:.2f}  ({line[:30]}, from '{ph[0]}')")
+    return best[2]
+
+
 out = os.path.join(a.dir, "voice")
-os.makedirs(out, exist_ok=True)
 wav = os.path.join(out, "voice.wav")
-sf.write(wav, y, SR, subtype="PCM_16")
+if a.align:
+    y = sf.read(wav)[0]; spans = json.load(open(os.path.join(out, "lines.json"), encoding="utf-8"))
+else:
+    parts, spans, t = [], [], 0.0
+    for i, line in enumerate(lines):
+        x = speak(line)
+        n = int(0.005 * SR)
+        x[:n] *= np.linspace(0, 1, n)
+        x[-n:] *= np.linspace(1, 0, n)
+        spans.append({"text": line, "s": round(t, 3), "e": round(t + len(x) / SR, 3)})
+        parts += [x, np.zeros(int(a.gap * SR))]
+        t += len(x) / SR + int(a.gap * SR) / SR
+    y = np.concatenate(parts[:-1])
+    y *= 0.89 / np.abs(y).max()
+    os.makedirs(out, exist_ok=True)
+    sf.write(wav, y, SR, subtype="PCM_16")
 
 # ---- word times: recognise each line on its own, map onto the script's words
 asr = WhisperModel("small.en", device="cpu", compute_type="int8", download_root=os.path.join(MODELS, "whisper"))

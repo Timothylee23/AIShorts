@@ -436,3 +436,10 @@ claude-animated-shorts-main/references/sheets/
 lake-short/audio/_cache/
 # Rebuilt by lake-short/audio/mix.py
 lake-short/audio/*.wav
+marathon-short/audio/_cache/
+marathon-short/audio/*.wav
+sweden-short/audio/_cache/
+sweden-short/audio/*.wav
+# Superseded voice recordings stay local
+marathon-short/voice/takes/
+sweden-short/voice/takes/
