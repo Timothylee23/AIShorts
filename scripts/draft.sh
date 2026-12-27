@@ -6,8 +6,8 @@ npx remotion render src/index.ts $C $O/silent.mp4 --codec h264 --crf ${6:-20} --
 ffmpeg -v error -y -i $O/silent.mp4 -i "$A" -map 0:v:0 -map 1:a:0 -c:v copy -af apad -shortest -c:a aac -b:a 256k -movflags +faststart out/$N/${N}_$L.mp4 || exit 1
 .venv/Scripts/python - src/videos/$N/story.ts $O/shots.json <<'P'
 import re,sys,json
-s=open(sys.argv[1],encoding="utf-8").read(); t=int(re.search(r"TOTAL = (\d+)",s)[1])
-json.dump({"shots":[{"id":i+1,"a":int(a),"b":t if b=="TOTAL" else int(b)} for i,(a,b) in enumerate(re.findall(r"\{ (?:id: \d+, )?a: (\d+), b: (\w+)",s))]},open(sys.argv[2],"w"))
+s=open(sys.argv[1],encoding="utf-8").read(); t=int(re.search(r"TOTAL = (\d+)",s)[1]); L=re.search(r"LEAD = (\d+)",s); L=int(L[1]) if L else 0
+json.dump({"shots":[{"id":i+1,"a":int(a)+L*(i>0),"b":L+(t if b=="TOTAL" else int(b))} for i,(a,b) in enumerate(re.findall(r"\{ (?:id: \d+, )?a: (\d+), b: (\w+)",s))]},open(sys.argv[2],"w"))
 P
 .venv/Scripts/python claude-animated-shorts-main/templates/scripts/short_qa.py out/$N/${N}_$L.mp4 $O/qa $O/shots.json 2>&1 | head -7
 rm -rf .remotion-tmp/$L; ls -la out/$N/*.mp4

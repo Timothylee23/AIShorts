@@ -20,6 +20,8 @@ export type Outfit = {
   build?: Build;
   /** running kit: shorts colour; arms and legs are bare */
   shorts?: string;
+  /** slouch hat: pin one side of the brim up with a badge */
+  hatPin?: boolean;
 };
 type P2 = [number, number];
 
@@ -421,6 +423,15 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[cx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.45 * W, 0.05 * HH, "#1d1b22", ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "slouch") { // wide-brimmed bush hat, one side of the brim pinned up (emu short)
+    const yb = crown + 0.27 * HH, col = o.cap ?? "#a58a52", dk = shade(col, 0.72), f = facing || 1;
+    const dome = R([...sag(yb, 0.37 * W).reverse(), [cx - 0.37 * W, yb], [cx - 0.33 * W, yb - 0.3 * HH], [cx - 0.2 * W, yb - 0.4 * HH], [cx, yb - 0.34 * HH], [cx + 0.2 * W, yb - 0.4 * HH], [cx + 0.33 * W, yb - 0.3 * HH], [cx + 0.37 * W, yb]]);
+    p.shadedFill(dome, col, mul(col, SH_FELT), light, 0.45 * W, 0.4);
+    p.clip(dome, () => p.band(R([[cx - 0.5 * W, yb - 0.07 * HH], [cx + 0.5 * W, yb - 0.07 * HH]]), dk, 0.1 * HH, 0.8 * u));
+    p.poly(dome, null, ow);
+    const [bx, by] = R([[cx + (side ? 6 * u : 0), yb + 1 * u]])[0];
+    p.ell(bx, by, 0.7 * W, 0.065 * HH, col, ow, 0, 360, (a * 180) / Math.PI);
+    if (o.hatPin) { p.poly(R([[cx + f * 0.34 * W, yb + 2 * u], [cx + f * 0.7 * W, yb - 1 * u], [cx + f * 0.6 * W, yb - 0.36 * HH], [cx + f * 0.36 * W, yb - 0.33 * HH]]), shade(col, 0.88), ow); const [gx, gy] = R([[cx + f * 0.48 * W, yb - 0.17 * HH]])[0]; p.ell(gx, gy, 6 * u, 6 * u, "#e8c45a", 2 * u); }
   } else if (o.hat === "boater") {
     const yb = crown + 0.24 * HH, ht = 0.3 * HH, wb = 0.36 * W, col = "#efd796";
     const body = R([...sag(yb, wb).reverse(), [cx - wb, yb - ht], [cx + wb, yb - ht]]);
@@ -441,7 +452,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | ["hammer", number] | "apple" | "clipboard" | "point" | "belly" | "recline" | "up";
+export type Prop = null | "icecream" | "shako" | ["hammer", number] | "apple" | "clipboard" | "point" | "belly" | "recline" | "up" | "salute";
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -549,6 +560,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     else if (prop === "up") arms.push({ pts: bent(1, 1.5, -0.35, 1.45, -0.85), front: false });
     else if (prop === "clipboard") arms.push({ pts: bent(1, 1.4, 0.4, 0.55, 0.28), front: true });
     else if (prop === "apple") arms.push({ pts: bent(1, 1.6, 0.4, 0.75, -0.18), front: true });
+    else if (prop === "salute") arms.push({ pts: bent(1, 1.95, -0.3, 1.1, -0.7), front: true }); // bear short
     else if (prop === "point") arms.push({ pts: bent(1, 1.9, -0.02, 2.9, -0.1), front: true });
     else if (prop === "icecream") {
       const S = sh(1);
@@ -638,6 +650,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  if (prop === "salute") { p.rot = null; drawArm(arms[arms.length - 1]); }
   if (prop === "apple") { const a = arms[arms.length - 1], [hx, hy] = a.pts[2]; p.rot = null; drawArm(a); p.ell(hx, hy - 9 * u, 11 * u, 10.5 * u, "#e2453c", 2.4 * u); p.stroke([[hx, hy - 19 * u], [hx + 3 * u, hy - 25 * u]], 2.4 * u); p.dot(hx, hy, 5.5 * u); }
   p.rot = null;
 };

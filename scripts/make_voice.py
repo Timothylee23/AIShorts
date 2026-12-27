@@ -13,7 +13,7 @@ from scipy.signal import resample_poly
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.path.join(ROOT, ".models")
 SR = 48000
-SAY = lambda s: s.replace("1980", "nineteen eighty").replace("1904", "nineteen oh four").replace("1967", "nineteen sixty-seven").replace("1955", "nineteen fifty-five").replace("St. Louis", "Saint Louis")  # spoken forms the voice would misread
+SAY = lambda s: s.replace("1980", "nineteen eighty").replace("1904", "nineteen oh four").replace("1967", "nineteen sixty-seven").replace("1955", "nineteen fifty-five").replace("St. Louis", "Saint Louis").replace("1992", "nineteen ninety-two").replace("2003", "two thousand and three").replace("1932", "nineteen thirty-two").replace("1942", "nineteen forty-two")  # spoken forms the voice would misread
 
 ap = argparse.ArgumentParser()
 ap.add_argument("dir")

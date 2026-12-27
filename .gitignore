@@ -443,3 +443,12 @@ sweden-short/audio/*.wav
 # Superseded voice recordings stay local
 marathon-short/voice/takes/
 sweden-short/voice/takes/
+ducks-short/audio/_cache/
+ducks-short/audio/*.wav
+ducks-short/voice/takes/
+emu-short/audio/_cache/
+emu-short/audio/*.wav
+emu-short/voice/takes/
+bear-short/audio/_cache/
+bear-short/audio/*.wav
+bear-short/voice/takes/

@@ -11,8 +11,9 @@ import type { V3 } from "../bridge/story";
 import type { Stage } from "./cast";
 
 export type CamS = { pos: V3; look: V3; fov?: number; roll?: number };
-export type Shot = { a: number; b: number; set: string; az?: number; el?: number; cam: (f: number) => CamS; blur?: number; /** 0 = day (default) .. 1 = blue hour before sunrise */ dawn?: number; focus?: V3 | ((f: number) => V3) };
-const DAWN = { sky: ["#ffc9a0", "#e5a9b4", "#9c94cc", "#6277bd", "#40539c"], lit: [0.86, 0.84, 1.12], shade: [0.27, 0.3, 0.55], lift: [0.03, 0.05, 0.15], char: [0.8, 0.8, 1.02], fog: "#c3a6c4", cloud: [1.0, 0.8, 0.95] };
+export type Shot = { a: number; b: number; set: string; az?: number; el?: number; cam: (f: number) => CamS; blur?: number; /** 0 = day (default) .. 1 = blue hour before sunrise */ dawn?: number; /** colours that `dawn` blends toward, instead of the blue hour */ mood?: Mood; focus?: V3 | ((f: number) => V3) };
+export type Mood = { sky: string[]; lit: number[]; shade: number[]; lift: number[]; char: number[]; fog: string; cloud: number[] };
+const DAWN: Mood = { sky: ["#ffc9a0", "#e5a9b4", "#9c94cc", "#6277bd", "#40539c"], lit: [0.86, 0.84, 1.12], shade: [0.27, 0.3, 0.55], lift: [0.03, 0.05, 0.15], char: [0.8, 0.8, 1.02], fog: "#c3a6c4", cloud: [1.0, 0.8, 0.95] };
 const mix3 = (a: readonly number[], b: readonly number[], k: number) => a.map((v, i) => v + (b[i] - v) * k) as [number, number, number], mixCol = (a: string, b: string, k: number) => new THREE.Color(a).lerp(new THREE.Color(b), k);
 export const mesh = (g: THREE.BufferGeometry, m: THREE.Material, cast = false) => { const o = new THREE.Mesh(g, m); o.castShadow = cast; o.receiveShadow = true; return o; };
 /** horizontal rectangle, facing up; uv in metres / tile */
@@ -28,7 +29,7 @@ export abstract class BaseWorld {
   root = new THREE.Group();
   protected sets: Record<string, THREE.Group> = {};
   private pool = new Pool(); private actors: Actor[] = []; private fxs: Fx[] = [];
-  private sun = new THREE.DirectionalLight("#fff0d6", 2.6); private sky: THREE.Mesh; private skyK = 0; private clouds: THREE.Mesh[] = [];
+  private sun = new THREE.DirectionalLight("#fff0d6", 2.6); private sky: THREE.Mesh; private skyK = 0; private skyM: Mood = DAWN; private clouds: THREE.Mesh[] = [];
   private fog = new THREE.Fog("#bccbec", 25, 300); private sunCache = new Map<number, THREE.Vector3>();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
   protected abstract pose(id: number, f: number, cam: THREE.PerspectiveCamera): void;
@@ -68,11 +69,11 @@ export abstract class BaseWorld {
     this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI; this.sun.position.copy(focus).addScaledVector(sun, 220); this.sun.target.position.copy(focus);
     const R = THREE.MathUtils.clamp(dist * 1.6 + 4, 7, 95), sc = this.sun.shadow.camera;
     sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.near = 20; sc.far = 480; sc.updateProjectionMatrix(); this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * (R / 12);
-    const dk = s.dawn ?? 0;
-    if (dk !== this.skyK) { this.skyK = dk; const u = (this.sky.material as THREE.ShaderMaterial).uniforms; LOOK.day.sky.c.forEach((h, i) => untone(mixCol(h, DAWN.sky[i], dk), u["c" + i].value)); for (const m of this.clouds) (m.material as THREE.MeshBasicMaterial).color.setRGB(...mix3([1.1, 1.1, 1.1], DAWN.cloud, dk)); }
-    TONE.uLitCol.value.set(...mix3(L.lit, DAWN.lit, dk)); TONE.uShadeCol.value.set(...mix3(L.shade, DAWN.shade, dk)); TONE.uShadeLift.value.set(...mix3(L.lift, DAWN.lift, dk)); TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(0, 0, 0); TONE.uSat.value = LOOK.day.sat;
-    CHAR.uCharTint.value.set(...mix3(L.charTint, DAWN.char, dk)); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad; CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
-    this.sky.position.copy(cam.position); untone(mixCol(L.fog, DAWN.fog, dk), this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = null;
+    const dk = s.dawn ?? 0, M = s.mood ?? DAWN;
+    if (dk !== this.skyK || M !== this.skyM) { this.skyK = dk; this.skyM = M; const u = (this.sky.material as THREE.ShaderMaterial).uniforms; LOOK.day.sky.c.forEach((h, i) => untone(mixCol(h, M.sky[i], dk), u["c" + i].value)); for (const m of this.clouds) (m.material as THREE.MeshBasicMaterial).color.setRGB(...mix3([1.1, 1.1, 1.1], M.cloud, dk)); }
+    TONE.uLitCol.value.set(...mix3(L.lit, M.lit, dk)); TONE.uShadeCol.value.set(...mix3(L.shade, M.shade, dk)); TONE.uShadeLift.value.set(...mix3(L.lift, M.lift, dk)); TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(0, 0, 0); TONE.uSat.value = LOOK.day.sat;
+    CHAR.uCharTint.value.set(...mix3(L.charTint, M.char, dk)); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad; CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
+    this.sky.position.copy(cam.position); untone(mixCol(L.fog, M.fog, dk), this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = null;
     for (const m of this.clouds) m.lookAt(cam.position.x, m.position.y, cam.position.z);
     for (const [k, g] of Object.entries(this.sets)) g.visible = k === s.set;
     this.pose(id, f, cam);

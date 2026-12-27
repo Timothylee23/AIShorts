@@ -3,6 +3,7 @@
 # Usage: .venv-tts/Scripts/python scripts/smooth_voice.py <short-dir> "1-3,4-6,..." [--speed 1.2] [--shift 0.2] [--ref lines.json]
 # New narration (no timeline yet): add --fresh [--pauses "12:.6,14:.45"] to read SCRIPT.md and write voice.wav + lines.json;
 # --pauses sets the pause after a line, .25 s otherwise. Then: make_voice.py <short-dir> --align, check_voice.py <short-dir>.
+# --natural (with --fresh) keeps the voice's own pauses inside a group and evens the loudness between groups.
 # Otherwise writes <short-dir>/voice/smooth.wav + smooth_lines.json.
 import argparse, difflib, glob, json, os, re
 import numpy as np, soundfile as sf
@@ -11,8 +12,8 @@ from kokoro_onnx import Kokoro
 from scipy.optimize import minimize
 from scipy.signal import resample_poly
 ap = argparse.ArgumentParser(); ap.add_argument("dir"); ap.add_argument("groups"); ap.add_argument("--speed", type=float, default=1.2); ap.add_argument("--shift", type=float, default=.2); ap.add_argument("--ref", default="lines.json"); ap.add_argument("--voice", default="am_fenrir")
-ap.add_argument("--fresh", action="store_true"); ap.add_argument("--pauses", default=""); a = ap.parse_args(); SR = 48000; D = os.path.join(a.dir, "voice")
-SAY = lambda s: s.replace("1980", "nineteen eighty").replace("1904", "nineteen oh four").replace("1967", "nineteen sixty-seven").replace("1955", "nineteen fifty-five").replace("St. Louis", "Saint Louis")
+ap.add_argument("--fresh", action="store_true"); ap.add_argument("--pauses", default=""); ap.add_argument("--natural", action="store_true"); a = ap.parse_args(); SR = 48000; D = os.path.join(a.dir, "voice")
+SAY = lambda s: s.replace("1980", "nineteen eighty").replace("1904", "nineteen oh four").replace("1967", "nineteen sixty-seven").replace("1955", "nineteen fifty-five").replace("St. Louis", "Saint Louis").replace("1992", "nineteen ninety-two").replace("2003", "two thousand and three").replace("1932", "nineteen thirty-two").replace("1942", "nineteen forty-two").replace("exciting, a fence", "exciting... A fence")
 if a.fresh:
     assert not os.path.exists(os.path.join(D, "voice.wav")), "voice.wav exists: move it to takes/ first"
     os.makedirs(D, exist_ok=True); L = [{"text": t.strip()} for t in open(os.path.join(a.dir, "SCRIPT.md"), encoding="utf-8").read().split("## Voice-over", 1)[1].split("\n## ", 1)[0].splitlines() if t.strip()]
@@ -24,7 +25,7 @@ norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 
 def firm(text):
     """phonemes for a group; an opening "The" gets light stress, or the voice swallows it"""
-    ph = tts.tokenizer.phonemize(text, "en-us").replace("ðɛɹwˌʌz", "ðɛɹ wˌʌz")  # or "There was" blurs into "there is"
+    ph = tts.tokenizer.phonemize(text, "en-us").replace("ðɛɹwˌʌz", "ðɛɹ wˌʌz").replace("wˈɑːdʒtɛk", "vˈɔɪtɛk")  # or "There was" blurs into "there is"
     return "ðˈʌ " + ph.split(" ", 1)[1] if text.startswith("The ") else ph
 
 
@@ -51,15 +52,16 @@ def split(x, lines):
     return [x[max(0, i - int(.03 * SR)):j + int(.05 * SR)].copy() for i, j in zip(s, e)], [(c[1] - c[0]) / SR for c in cuts]
 
 
-P = []
+P = []; own = {}
 for g in a.groups.split(","):
     i, j = (int(v) for v in (g.split("-") * 2)[:2]); ls = L[i - 1:j]
     x = resample_poly(np.asarray(tts.create(firm(" ".join(SAY(l["text"]) for l in ls)), voice=a.voice, speed=a.speed, trim=False, lang="en-us", is_phonemes=True)[0], np.float64), SR, 24000)
-    p, natural = split(x, ls); P += p; print(g, "natural pauses", [round(v, 2) for v in natural]); assert all(v > .08 for v in natural), "no clean pause found: split this group"
+    if a.natural: x *= .08 / np.sqrt(np.mean(x[np.abs(x) > .01] ** 2))
+    p, natural = split(x, ls); P += p; own.update({i + k: max(v, .2) for k, v in enumerate(natural)}); print(g, "natural pauses", [round(v, 2) for v in natural]); assert all(v > .08 for v in natural), "no clean pause found: split this group"
 d = np.array([len(p) / SR - .08 for p in P]); n = len(L); gap = lambda s: s[1:] - s[:-1] - d[:-1]; assert n == len(P), "groups must cover every line"
 if a.fresh:
     beat = {int(k): float(v) for k, v in (q.split(":") for q in a.pauses.split(",") if q)}
-    X = old = np.concatenate([[0], np.cumsum(d[:-1] + [beat.get(k, .25) for k in range(1, n)])])
+    X = old = np.concatenate([[0], np.cumsum(d[:-1] + [beat.get(k, own.get(k, .25) if a.natural else .25) for k in range(1, n)])])
 else:
     # even pauses (PAUSE s) against staying near the old line starts (at most SHIFT s away)
     PAUSE, SHIFT = .2, a.shift; old = np.array([l["s"] for l in L])

@@ -12,7 +12,7 @@ import { LensBlur } from "../bridge/lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "../bridge/grade";
 import type { BaseWorld, CamS, Shot } from "./base";
 
-export type Story = { shots: Shot[]; kicks?: [number, number][]; flashAt?: number; fades?: Record<number, number>; makeWorld: () => BaseWorld };
+export type Story = { shots: Shot[]; kicks?: [number, number][]; flashAt?: number; fades?: Record<number, number>; /** frames shown before story frame 0 (story time = video frame - lead) */ lead?: number; makeWorld: () => BaseWorld };
 const makeBloom = () => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
   const mip = b.mipmapBlurPass, setSize = mip.setSize.bind(mip); mip.setSize = (w: number, h: number) => setSize(Math.round((1920 * w) / Math.max(h, 1)), 1920);
@@ -28,7 +28,7 @@ const camOf = (s: Shot, f: number, kicks: [number, number][]): CamS => {
   return { ...c, look: [c.look[0] + m, c.look[1] + 0.6 * m, c.look[2]], roll: (c.roll ?? 0) + a * 0.004 };
 };
 const Inner: React.FC<{ id: number; story: Story }> = ({ id, story }) => {
-  const f = useCurrentFrame(), { camera, scene } = useThree(), cam = camera as THREE.PerspectiveCamera, s = story.shots[id - 1];
+  const f = useCurrentFrame() - (story.lead ?? 0), { camera, scene } = useThree(), cam = camera as THREE.PerspectiveCamera, s = story.shots[id - 1];
   const world = useMemo(() => story.makeWorld(), [story]);
   const fx = useMemo(() => ({ ink: new InkPass(scene, cam), lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }), bloom: makeBloom(), tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }), grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day) }), [cam, scene]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
@@ -52,7 +52,7 @@ const View: React.FC<{ id: number; alpha: number; story: Story }> = ({ id, alpha
   </AbsoluteFill>
 );
 export const makeShort = (story: Story): React.FC => () => {
-  const f = useCurrentFrame(), at = story.flashAt ?? -99, flash = f >= at && f < at + 4 ? [1, 0.75, 0.45, 0.2][f - at] : 0;
+  const f = useCurrentFrame() - (story.lead ?? 0), at = story.flashAt ?? -99, flash = f >= at && f < at + 4 ? [1, 0.75, 0.45, 0.2][f - at] : 0;
   const n = story.shots.length, cur = Math.min(n, story.shots.findIndex((s) => f < s.b) + 1 || n);
   let layers = [{ id: cur, alpha: 1 }];
   for (const [k, x] of Object.entries(story.fades ?? {})) { const id = Number(k), a = story.shots[id - 1].a; if (f >= a - x / 2 && f < a + x / 2) layers = [{ id: id - 1, alpha: 1 }, { id, alpha: (f - (a - x / 2) + 1) / (x + 1) }]; }

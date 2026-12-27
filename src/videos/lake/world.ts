@@ -14,12 +14,12 @@ import { GROUND, LAKE_R, FALL_H, FPS, V3 } from "./story";
 
 const MINE: LightPreset = { ...LIGHTS.day, el: 58, lit: [1.42, 1.22, 0.98], shade: [0.42, 0.38, 0.56], lift: [0.05, 0.04, 0.1], charTint: [1, 0.93, 0.86], fog: "#6d6396", fogNear: 16, fogFar: 85 };
 
-const WDECL = `#include <common>
+export const WDECL = `#include <common>
 varying vec3 vWP;
 uniform vec3 wNearC, wMidC, wFarC, wCrest, wTrough, wGlint, wShade;
 uniform sampler2D wNearTex, wFarTex;
 uniform vec2 wFlow; uniform float wSwirl, wAng, wScale;`;
-const WCOL = `
+export const WCOL = `
   vec3 wV = vWP - cameraPosition;
   float wd = length(wV) * wScale;
   float wDep = asin(clamp(-wV.y / length(wV), 0.0, 1.0));

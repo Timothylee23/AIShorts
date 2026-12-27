@@ -8,7 +8,7 @@ export type P2 = [number, number];
 export const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
 export const q = (v: number, n = 30) => Math.round(v * n) / n;
 const tier = (d: number): [number, number, number] => (d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4]);
-const lid = (f: number, i: number) => { const n = (f + Math.floor(hh(i, 9) * 60)) % (44 + Math.floor(hh(i, 8) * 26)); return n < 4 ? [0.5, 1, 1, 0.5][n] : 0; };
+const lid = (f: number, i: number) => { const n = (f + Math.floor(hh(i, 9) * 60)) % (44 + Math.floor(hh(i, 8) * 26)); return n >= 0 && n < 4 ? [0.5, 1, 1, 0.5][n] : 0; };
 export type Extra = { mirror?: boolean; roll?: number; scale?: number; ground?: boolean };
 
 export class Cast {
