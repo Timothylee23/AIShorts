@@ -1,0 +1,5 @@
+{
+ "about": "Starting times in local time, best first (Monday = 0). From Buffer's September 2026 studies, all post types together: buffer.com/resources/best-time-to-post-on-tiktok and buffer.com/resources/when-is-the-best-time-to-post-on-instagram. scripts/post.py leans on our own results as they come in.",
+ "tiktok": {"0": [13, 11, 8], "1": [6, 22, 7], "2": [22, 6, 21], "3": [13, 22, 6], "4": [18, 22, 20], "5": [17, 16, 15], "6": [9, 13, 12]},
+ "instagram": {"0": [19, 18, 20], "1": [19, 15, 17], "2": [12, 18, 8], "3": [9, 8, 7], "4": [22, 21, 6], "5": [21, 22, 20], "6": [21, 22, 20]}
+}

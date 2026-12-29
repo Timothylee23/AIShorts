@@ -9,10 +9,32 @@ import { BearShort, BEAR_FRAMES } from "./videos/bear";
 import { IslandShort, ISLAND_FRAMES } from "./videos/island";
 import { PigShort, PIG_FRAMES } from "./videos/pig";
 import { MeatShort, MEAT_FRAMES } from "./videos/meat";
+import { TownShort, TOWN_FRAMES } from "./videos/town";
+import { EmperorShort, EMPEROR_FRAMES } from "./videos/emperor";
+import { SpaghettiShort, SPAGHETTI_FRAMES } from "./videos/spaghetti";
+import { BobbieShort, BOBBIE_FRAMES } from "./videos/bobbie";
+import { RecklessShort, RECKLESS_FRAMES } from "./videos/reckless";
+import { PhonesShort, PHONES_FRAMES } from "./videos/phones";
+import { InkyShort, INKY_FRAMES } from "./videos/inky";
+import { RatsShort, RATS_FRAMES } from "./videos/rats";
+import { SpycatShort, SPYCAT_FRAMES } from "./videos/spycat";
+import { MayorShort, MAYOR_FRAMES } from "./videos/mayor";
+import { TurkShort, TURK_FRAMES } from "./videos/turk";
 import { MarathonShort, MARATHON_FRAMES } from "./videos/marathon";
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="BobbieShort" component={BobbieShort} durationInFrames={BOBBIE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="RecklessShort" component={RecklessShort} durationInFrames={RECKLESS_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="PhonesShort" component={PhonesShort} durationInFrames={PHONES_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="InkyShort" component={InkyShort} durationInFrames={INKY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="RatsShort" component={RatsShort} durationInFrames={RATS_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="SpycatShort" component={SpycatShort} durationInFrames={SPYCAT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MayorShort" component={MayorShort} durationInFrames={MAYOR_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TurkShort" component={TurkShort} durationInFrames={TURK_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TownShort" component={TownShort} durationInFrames={TOWN_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="EmperorShort" component={EmperorShort} durationInFrames={EMPEROR_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="SpaghettiShort" component={SpaghettiShort} durationInFrames={SPAGHETTI_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="IslandShort" component={IslandShort} durationInFrames={ISLAND_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MeatShort" component={MeatShort} durationInFrames={MEAT_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PigShort" component={PigShort} durationInFrames={PIG_FRAMES} fps={30} width={1080} height={1920} />

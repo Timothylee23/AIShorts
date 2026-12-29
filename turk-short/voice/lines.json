@@ -1,0 +1,107 @@
+[
+ {
+  "text": "In 1770, a machine played chess, and it beat almost everybody.",
+  "s": 0.0,
+  "e": 3.99
+ },
+ {
+  "text": "An inventor named Kempelen built it, to impress the Empress of Austria.",
+  "s": 4.255,
+  "e": 7.97
+ },
+ {
+  "text": "It was a life size wooden man, sitting behind a big cabinet.",
+  "s": 8.205,
+  "e": 11.431
+ },
+ {
+  "text": "Before every game, he opened the doors, and showed off the gears inside.",
+  "s": 11.621,
+  "e": 15.081
+ },
+ {
+  "text": "Then the arm began to move.",
+  "s": 15.326,
+  "e": 16.942
+ },
+ {
+  "text": "It played its way across Europe and America, for eighty-four years.",
+  "s": 17.132,
+  "e": 20.49
+ },
+ {
+  "text": "Benjamin Franklin played it.",
+  "s": 20.64,
+  "e": 22.191
+ },
+ {
+  "text": "And in 1809, so did Napoleon.",
+  "s": 22.381,
+  "e": 25.404
+ },
+ {
+  "text": "The story goes that Napoleon tried to cheat.",
+  "s": 25.619,
+  "e": 27.943
+ },
+ {
+  "text": "He made an illegal move, and the machine put the piece back.",
+  "s": 28.233,
+  "e": 31.078
+ },
+ {
+  "text": "He did it again, and the machine took the piece away.",
+  "s": 31.353,
+  "e": 33.738
+ },
+ {
+  "text": "So he did it a third time, and the machine swept everything off the board.",
+  "s": 33.888,
+  "e": 37.407
+ },
+ {
+  "text": "Napoleon thought it was hilarious.",
+  "s": 37.597,
+  "e": 39.079
+ },
+ {
+  "text": "So how did it work?",
+  "s": 39.469,
+  "e": 40.393
+ },
+ {
+  "text": "There was a guy in the box.",
+  "s": 40.833,
+  "e": 42.282
+ },
+ {
+  "text": "A real chess master, on a sliding seat, who slipped out of sight whenever a door was opened.",
+  "s": 42.622,
+  "e": 47.154
+ },
+ {
+  "text": "He played by candlelight, and magnets under the board showed him where the pieces went.",
+  "s": 47.344,
+  "e": 51.394
+ },
+ {
+  "text": "In 1854, the machine was lost in a fire.",
+  "s": 51.584,
+  "e": 54.615
+ },
+ {
+  "text": "And it took another three years, before the whole secret came out.",
+  "s": 54.85,
+  "e": 57.908
+ },
+ {
+  "text": "Today, a computer really can beat anybody at chess.",
+  "s": 58.298,
+  "e": 61.074
+ },
+ {
+  "text": "And we're pretty sure there's nobody in the box.",
+  "s": 61.214,
+  "e": 63.371
+ }
+]

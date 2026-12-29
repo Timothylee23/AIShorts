@@ -12,10 +12,10 @@ export const bake = (P: Part[]) => mergeGeometries(P.map(([g, c]) => { const x =
 let shared: THREE.Material | null = null;
 export const paintMat = () => (shared ??= twoTone(new THREE.MeshLambertMaterial({ vertexColors: true })));
 export const part = (P: Part[]) => { const m = new THREE.Mesh(bake(P), paintMat()); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; };
-const eye = (r: number) => { const g = new THREE.Group(), p = new THREE.Mesh(new THREE.SphereGeometry(r * 0.58, 14, 10), col(INKY)); g.add(new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), col("#ffffff")), p); return { g, p, r }; };
-type Eye = ReturnType<typeof eye>;
+export const eye = (r: number) => { const g = new THREE.Group(), p = new THREE.Mesh(new THREE.SphereGeometry(r * 0.58, 14, 10), col(INKY)); g.add(new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), col("#ffffff")), p); return { g, p, r }; };
+export type Eye = ReturnType<typeof eye>;
 export type Look = { lx?: number; ly?: number; lid?: number; wink?: number; wide?: number };
-const look = (E: Eye[], f: number, o: Look, seed = 0) => { const n = (f + seed * 23) % 71, bl = n >= 0 && n < 4 ? [0.5, 0.1, 0.1, 0.5][n] : 1, w = o.wide ?? 1; E.forEach(({ g, p, r }, i) => { const k = Math.max(0.07, Math.min(bl, 1 - (o.lid ?? 0), i ? 1 - 0.93 * (o.wink ?? 0) : 1)); g.scale.set(w, w * k, w); p.position.set(r * 0.56, r * 0.42 * (o.ly ?? 0), r * 0.42 * -(o.lx ?? 0) + (i ? -1 : 1) * r * 0.12); }); };
+export const look = (E: Eye[], f: number, o: Look, seed = 0) => { const n = (f + seed * 23) % 71, bl = n >= 0 && n < 4 ? [0.5, 0.1, 0.1, 0.5][n] : 1, w = o.wide ?? 1; E.forEach(({ g, p, r }, i) => { const k = Math.max(0.07, Math.min(bl, 1 - (o.lid ?? 0), i ? 1 - 0.93 * (o.wink ?? 0) : 1)); g.scale.set(w, w * k, w); p.position.set(r * 0.56, r * 0.42 * (o.ly ?? 0), r * 0.42 * -(o.lx ?? 0) + (i ? -1 : 1) * r * 0.12); }); };
 
 // ---------------- pig ----------------
 export type PigO = Look & { dist?: number; nod?: number; turn?: number; tilt?: number; jaw?: number; sit?: number; rx?: number; rz?: number; halo?: boolean; ear?: number; flap?: number };

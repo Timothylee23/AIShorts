@@ -13,7 +13,15 @@ from scipy.optimize import minimize
 from scipy.signal import resample_poly
 ap = argparse.ArgumentParser(); ap.add_argument("dir"); ap.add_argument("groups"); ap.add_argument("--speed", type=float, default=1.2); ap.add_argument("--shift", type=float, default=.2); ap.add_argument("--ref", default="lines.json"); ap.add_argument("--voice", default="am_fenrir")
 ap.add_argument("--fresh", action="store_true"); ap.add_argument("--pauses", default=""); ap.add_argument("--natural", action="store_true"); a = ap.parse_args(); SR = 48000; D = os.path.join(a.dir, "voice")
-SAY = lambda s: s.replace("1942", "nineteen forty-two").replace("1859", "eighteen fifty-nine").replace("1876", "eighteen seventy-six").replace("Crijnssen", "Krynesen").replace("Cutlar", "Cutler").replace("20th of March", "twentieth of March").replace("1980", "nineteen eighty").replace("1904", "nineteen oh four").replace("1967", "nineteen sixty-seven").replace("1955", "nineteen fifty-five").replace("St. Louis", "Saint Louis").replace("1992", "nineteen ninety-two").replace("2003", "two thousand and three").replace("1932", "nineteen thirty-two").replace("1942", "nineteen forty-two").replace("exciting, a fence", "exciting... A fence")
+def spoken_years(s):
+    """1923 -> nineteen twenty-three, 2018 -> twenty eighteen, plus names the voice would misread"""
+    ones = "x one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(); tens = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()
+    two = lambda n: ones[n] if n < 20 else tens[n // 10] + ("-" + ones[n % 10] if n % 10 else "")
+    s = re.sub(r"\b(17|18|19|20)([1-9]\d)\b", lambda m: two(int(m[1])) + " " + two(int(m[2])), s)
+    return s.replace("Chassenée", "Shassenay").replace("CIA", "C.I.A.")
+
+
+SAY = lambda s: spoken_years(s).replace("1957", "nineteen fifty-seven").replace("1880", "eighteen eighty").replace("Detlie", "Detly").replace("1942", "nineteen forty-two").replace("1859", "eighteen fifty-nine").replace("1876", "eighteen seventy-six").replace("Crijnssen", "Krynesen").replace("Cutlar", "Cutler").replace("20th of March", "twentieth of March").replace("1980", "nineteen eighty").replace("1904", "nineteen oh four").replace("1967", "nineteen sixty-seven").replace("1955", "nineteen fifty-five").replace("St. Louis", "Saint Louis").replace("1992", "nineteen ninety-two").replace("2003", "two thousand and three").replace("1932", "nineteen thirty-two").replace("1942", "nineteen forty-two").replace("exciting, a fence", "exciting... A fence")
 if a.fresh:
     assert not os.path.exists(os.path.join(D, "voice.wav")), "voice.wav exists: move it to takes/ first"
     os.makedirs(D, exist_ok=True); L = [{"text": t.strip()} for t in open(os.path.join(a.dir, "SCRIPT.md"), encoding="utf-8").read().split("## Voice-over", 1)[1].split("\n## ", 1)[0].splitlines() if t.strip()]
@@ -25,7 +33,7 @@ norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 
 def firm(text):
     """phonemes for a group; an opening "The" gets light stress, or the voice swallows it"""
-    ph = tts.tokenizer.phonemize(text, "en-us").replace("ðɛɹwˌʌz", "ðɛɹ wˌʌz").replace("wˈɑːdʒtɛk", "vˈɔɪtɛk")  # or "There was" blurs into "there is"
+    ph = tts.tokenizer.phonemize(text, "en-us").replace("ðɛɹwˌʌz", "ðɛɹ wˌʌz").replace("wˈɑːdʒtɛk", "vˈɔɪtɛk").replace("ɪŋkˈaɪ", "ˈɪŋki").replace("tˈɔːkiːtnə", "tælkˈiːtnə")  # or "There was" blurs into "there is"
     return "ðˈʌ " + ph.split(" ", 1)[1] if text.startswith("The ") else ph
 
 
