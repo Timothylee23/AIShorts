@@ -1,0 +1,21 @@
+# Sound effects for the baboon short. Levels in LU relative to the voice.
+from cuekit import *
+
+globals().update(desk())
+for a, z in ((0, 224), (418, 596), (732, 826), (950, 1023), (1094, 1132), (1493, 1628)): B(a, z, "veld", air(D(a, z), .7, 0.), -26)
+B(224, 331, "train passing", chuff(D(224, 331), 6), -15); B(826, 878, "train arrives", chuff(D(826, 878), 4), -14); B(1023, 1094, "carriage", chuff(D(1023, 1094), 7), -21); B(418, 522, "market", murmur(D(418, 522)), -25); B(1538, 1628, "last train", chuff(D(1538, 1628), 6), -17); B(1628, 1752, "evening", bush_night(D(1628, 1752)), -27)
+B(0, 106, "train behind", chuff(D(0, 106), 5), -20); R((22, 50, 78), "lever", lambda i: clang(420, .25), -7, .2); E(97, "hello", ape(150), -2); P(26)
+E(127, "wah", ape(160), -3, .3); P(121); P(192, p=-.3); E(200, "hello", talk(.25, 120), -11, -.3)
+E(274, "whistle", hoot(.4, 560), -7); Q(278); E(286, "accident", thud(60, .5), -3); W(284, "dust", .6, -8)
+R((360, 366), "wood", lambda i: wood(200 + 60 * i), -5, .3); B(378, 400, "trolley rolls", engine(D(378, 400), 40, .3), -18); E(400, "stop", creak(.2), -8)
+R(range(424, 520, 12), "ox hooves", lambda i: hoof(.8, 380), -11, .3); E(471, "ox", bear(70, .5, .3), -7, .3); E(490, "giddy up", ape(170, 1), -4); Q(478)
+P(534, "idea", 520); E(556, "ahh", talk(.25, 140), -10); B(596, 653, "trolley", engine(D(596, 653), 44, .3), -19); R((604, 616, 628, 640), "pushing", lambda i: step(.8), -9); E(632, "laugh", talk(.4, 170), -11, .3)
+R((656, 664, 671, 679, 686, 694), "broom", lambda i: rustle(.2), -5, .3); B(706, 730, "trolley", engine(D(706, 730), 44, .3), -18); E(714, "grunt", ape(130, 1), -5)
+P(772, "question"); E(803, "lever", clang(400, .4), -3, -.2); E(812, "hmm", ape(180, 1), -7, .3)
+E(849, "toot", hoot(.22, 620), -2); E(858, "toot", hoot(.3, 620), -2); S(880); E(918, "got it", ting(1700), -4); E(924, "signal", clang(520, .4), -8, .3)
+R((956, 974, 992, 1010), "levers", lambda i: clang(380 + 40 * i, .3), -5, .3); S(985); E(1060, "gasp", gasp(), -2, -.2); E(1066, "drops hat", squeak(900, 1300, .15), -7, .3); E(1102, "wah-hoo", ape(150, 2), 0); E(1136, "excuse me", talk(.5, 230), -6, -.3)
+R((1172, 1186, 1200), "bosses", lambda i: step(.9), -8, .3); E(1212, "harrumph", grunt(100, .3), -6, .3); E(1231, "test", stamp(), -2)
+R([1264 + 17 * i for i in range(5)], "toot", lambda i: hoot(.14, 600 + 30 * i), -7, .2); R([1268 + 17 * i for i in range(5)], "tick", lambda i: ting(1500 + 80 * i), -7, .3); E(1343, "bosses amazed", cheer(.9), -7); E(1346, "wah", ape(170, 3), -4)
+E(1366, "contract", rustle(.3), -5); E(1384, "paw stamp", stamp(), -3); R((1409, 1412, 1415, 1418), "coins", lambda i: clang(2300 + 120 * i, .2), -6, .3); E(1441, "beer", glug(3, 300), -3, .2); E(1449, "ooh", ape(190, 1), -5)
+R((1496, 1501, 1506, 1511, 1516), "years", lambda i: rustle(.12), -8, .3); E(1520, "nine", ting(1800), -7); S(1582); G(1590); E(1640, "clink", ting(2100), -5); E(1690, "glug", glug(4, 260), -3, .2); E(1712, "burp", urp(.4), -1, .2); E(1730, "laugh", talk(.4, 150), -9, -.3)
+render = out(C)

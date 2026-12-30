@@ -1,0 +1,11 @@
+# Original score in A flat for "The Kids Who Went by Mail": small-town Americana, music box and fiddle with a mail-train shuffle.
+from compose import *
+CH = {"Ab": (44, [60, 63, 68]), "Db": (37, [61, 65, 68]), "Eb7": (39, [61, 63, 67]), "Fm": (41, [60, 65, 68])}
+T = [(75, 1), (80, 1), (84, 2), (82, 1), (80, 1), (75, 2), (77, 1), (80, 1), (85, 2), (84, 1), (80, 1), (77, 2), (75, 1), (79, 1), (82, 1), (85, 1), (84, 1), (82, 1), (79, 2), (80, 2), (84, 1), (82, 1), (80, 4),
+     (84, 2), (80, 1), (77, 1), (80, 2), (84, 2), (85, 1), (84, 1), (80, 1), (77, 1), (80, 2), (85, 2), (87, 1), (85, 1), (82, 1), (79, 1), (82, 2), (75, 2), (77, 1), (79, 1), (82, 1), (79, 1), (80, 4)]
+P = [("hook", 0, -9.5, "trot", 0, "country", 0), ("true", 110, -10, "polka", 0, "acc", 0), ("post", 156, -10, "march", 0, "band", 0), ("rules", 280, -10.5, "clock", 4, "bell", 0), ("babies", 364, -11, "sneak", 0, None, 0), ("math", 435, -10.5, "heist", 0, "duo", 0), ("weigh", 499, -11, "strut", 0, None, 0), ("cents", 567, -10, "trot", 4, "mari", 0), ("mile", 696, -10, "calypso", 0, "fid", 0), ("idaho", 797, -10.5, "clock", 0, "pluck", 0), ("may", 889, -11, "amb", 4, "box", .17), ("stamps", 956, -10.5, "polka", 0, "acc", 0), ("train", 1055, -9.5, "hoe", 0, "country", .108), ("cousin", 1166, -10.5, "trot", 4, "mari", 0), ("door", 1267, -11.5, "amb", 0, "box", .17), ("bags", 1328, -10.5, "heist", 0, "duo", 0), ("trust", 1422, -11.5, "amb", 4, "fid", .18), ("boss", 1519, -10.5, "strut", 0, None, .14), ("slip", 1625, -10.5, "sneak", 0, None, .12), ("late", 1699, -10, "trot", 0, "country", 0), ("hungry", 1798, -10, "polka", 4, "acc", 0)]
+s = Score(T, 44 - 12 + 12, CH, ["Ab", "Db", "Eb7", "Ab", "Fm", "Db", "Eb7", "Ab"], P); SECTIONS = s.sections
+
+
+def render():
+    k = s.k; s.play({"babies": (404, 365), "slip": (1664, 1626), "hungry": (1808, 1799)}); s.sting(43, .6, .12); s.sting(131, .75, .15); s.fan(191, .65); s.ouch(413, .75, .25); s.up(480, .05, k.pl); s.up(550, .07); s.sting(628, .65, .15); s.sting(664, .7, .15); s.up(768, .08); s.up(907, .08); s.sting(1040, .7, .15); s.sting(1110, .75, .15); s.up(1210, .07, k.vb); s.up(1302, .08); s.ouch(1368, .65, .15); s.up(1500, .08); s.ouch(1537, .7); s.ouch(1603, .9, .3); s.sting(1676, .75, .2); s.wah(1766, .5); s.ouch(1815, .7, .15); s.wah(1826, .5); s.end(); return finish(k)

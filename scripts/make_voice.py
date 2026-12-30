@@ -18,7 +18,7 @@ def spoken_years(s):
     ones = "x one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(); tens = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()
     two = lambda n: ones[n] if n < 20 else tens[n // 10] + ("-" + ones[n % 10] if n % 10 else "")
     s = re.sub(r"\b(17|18|19|20)([1-9]\d)\b", lambda m: two(int(m[1])) + " " + two(int(m[2])), s)
-    return s.replace("Chassenée", "Shassenay").replace("CIA", "C.I.A.")
+    return s.replace("Olav", "Oolav").replace("Heter", "Heeter").replace("Chassenée", "Shassenay").replace("CIA", "C.I.A.")
 
 
 SAY = lambda s: spoken_years(s).replace("1957", "nineteen fifty-seven").replace("1880", "eighteen eighty").replace("Detlie", "Detly").replace("1942", "nineteen forty-two").replace("1859", "eighteen fifty-nine").replace("1876", "eighteen seventy-six").replace("Crijnssen", "Krynesen").replace("Cutlar", "Cutler").replace("20th of March", "twentieth of March").replace("1980", "nineteen eighty").replace("1904", "nineteen oh four").replace("1967", "nineteen sixty-seven").replace("1955", "nineteen fifty-five").replace("St. Louis", "Saint Louis").replace("1992", "nineteen ninety-two").replace("2003", "two thousand and three").replace("1932", "nineteen thirty-two").replace("1942", "nineteen forty-two")  # spoken forms the voice would misread

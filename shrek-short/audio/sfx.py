@@ -1,0 +1,21 @@
+# Sound effects for the woolly sheep short. Levels in LU relative to the voice.
+from cuekit import *
+
+globals().update(desk())
+B(0, 108, "cave", gale(D(0, 108)), -33)
+for a, z in ((108, 608), (701, 782), (994, 1072), (1360, 1411), (1507, 1602)): B(a, z, "hills", air(D(a, z), .8, .05), -26)
+B(701, 782, "crowd", murmur(D(701, 782)), -23); B(1072, 1137, "fans", murmur(D(1072, 1137)), -20); B(1172, 1290, "icy sea", sea(D(1172, 1290), .3), -23)
+P(26, "no", 300, -4); E(32, "baa", baa(270, .5), -2); R((50,), "rustle", lambda i: cloth(.2), -8, .2); E(76, "six years", wood(200), -4); E(90, "tiny baa", baa(340, .25), -5)
+S(130); R((114, 126, 150), "flock", lambda i: baa(280 + 30 * i, .35), -6, .5); B(212, 262, "clippers", motor(D(212, 262)), -13); E(200, "trim day", pop(430), -6); R((230, 250), "wool flies", lambda i: cloth(.2), -7, .3); E(258, "bald baa", baa(360, .4), -2); R((180, 196), "gate", lambda i: wood(180), -9, .3)
+R((290, 298, 306), "counting", lambda i: tick(1200), -7, .3); E(314, "one missing", gasp(), -4); S(314); R((352, 362, 372, 382), "boots", lambda i: step(.9), -8, .3); E(393, "gasp", gasp(), -2, -.3); E(398, "baa", baa(230, .5), -2, .3)
+R(range(432, 500, 12), "heavy steps", lambda i: thud(70, .2), -6, .2); E(446, "huge", baa(210, .6), -3); E(481, "bump", wood(260), -4); E(488, "huh", baa(300, .2), -5); E(543, "ogre", talk(.3, 150), -6, -.3); E(556, "offended", baa(220, .5), -1, .2); S(584, L=-3); G(588); E(594, "wink", ting(1900), -6)
+R([626 + 6 * i for i in range(6)], "years", lambda i: rustle(.14), -6, .4); E(676, "groan under it all", groan(.5, 160, 110), -4); S(716); E(738, "hooray", cheer(1.), -6); E(768, "nervous baa", baa(330, .3), -3)
+E(784, "telly on", blip(500, .1), -4); E(805, "live", ting(1600), -4); E(818, "baa on telly", baa(260, .35), -4); B(846, 878, "clippers", motor(D(846, 878)), -10); R((852, 860, 868), "wool", lambda i: cloth(.18), -6, .4); E(872, "ding", bell(900, .8), -4)
+E(884, "wool flops", thud(80, .4), -2); E(897, "gasp", gasp(), -4, -.3); E(903, "scales", clang(500, .4), -5); E(918, "chilly baa", baa(400, .3), -3, .4); E(950, "small baa", baa(340, .25), -4, -.4); P(948); E(970, "big baa", baa(190, .5), -2, .4); P(970)
+R([1002 + 5 * i for i in range(10)], "suits pop in", lambda i: pop(360 + 25 * i), -8, .5); S(1014); E(1052, "ta-da", cheer(.7), -8)
+R((1078, 1086, 1094, 1103, 1112, 1121, 1130), "cameras", lambda i: shutter(), -5, .5); E(1096, "screams", cheer(1.1), -5); E(1110, "cool baa", baa(240, .4), -2); E(1147, "handshake", cloth(.12), -7); E(1154, "how do you do", baa(300, .3), -2, .3); E(1160, "hello", talk(.25, 210), -10, -.3)
+B(1200, 1280, "clippers", motor(D(1200, 1280)), -17); E(1223, "sign", wood(240), -6); E(1258, "shiver", shiver(.6), -4); E(1266, "cold baa", baa(420, .4), -2); R((1240, 1262), "ice creaks", lambda i: creak(.3, 60, 90), -9, .4)
+R([1302 + 5 * i for i in range(10)], "coins", lambda i: clang(2200 + 90 * i, .2), -7, .4); E(1310, "yay", cheer(.8), -8); E(1348, "gentle baa", baa(290, .35), -5, .3); E(1366, "cake", pop(420), -6, -.3); E(1376, "party", cheer(.8), -8); E(1390, "old baa", baa(210, .5), -3, .2)
+E(1426, "to-do list", rustle(.3), -5, .3); R((1440, 1447, 1454), "gulp", lambda i: tick(1300), -8); E(1464, "late", stamp(), -2); E(1470, "oh dear", gasp(), -4, -.3)
+R((1530, 1537, 1545, 1553, 1562, 1572), "cameras", lambda i: shutter(), -5, .5); S(1534, L=-3); E(1541, "crowd", cheer(1.), -7); E(1560, "baaa", baa(230, .7), 0); G(1543)
+render = out(C)

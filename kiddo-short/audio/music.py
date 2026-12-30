@@ -1,0 +1,11 @@
+# Original score in E flat for "The Cat on the Airship": 1910 parlour ragtime for squeezebox, vibes and one furious passenger.
+from compose import *
+CH = {"Eb": (39, [63, 67, 70]), "Ab": (44, [60, 63, 68]), "Bb7": (46, [62, 65, 68]), "Cm": (36, [60, 63, 67])}
+T = [(75, 1), (79, 1), (None, 1), (82, 1), (80, 1), (79, 1), (75, 2), (80, 1), (84, 1), (None, 1), (87, 1), (84, 1), (82, 1), (80, 2), (77, 1), (80, 1), (None, 1), (82, 1), (86, 1), (84, 1), (82, 2), (79, 1), (77, 1), (75, 1), (74, 1), (75, 4),
+     (84, 2), (82, 1), (79, 1), (75, 1), (79, 1), (84, 2), (87, 2), (84, 1), (80, 1), (75, 2), (80, 2), (82, 1), (80, 1), (77, 1), (74, 1), (77, 1), (80, 1), (82, 2), (87, 1), (82, 1), (79, 1), (77, 1), (75, 4)]
+P = [("hook", 0, -10, "polka", 0, "acc", 0), ("size", 145, -10, "calypso", 4, "vibe", 0), ("kiddo", 268, -10.5, "heist", 0, "duo", 0), ("off", 352, -10.5, "polka", 0, None, 0), ("howl", 416, -9.5, "hoe", 0, "banjo", .102), ("stand", 521, -10.5, "sneak", 0, None, .12), ("radio", 569, -11, "clock", 4, "bell", 0), ("words", 713, -11, "none", 0, None, 0), ("roy", 759, -10.5, "none", 0, None, 0), ("bag", 880, -10.5, "strut", 0, None, 0), ("rough", 967, -10, "heist", 2, "fid", .11), ("liked", 1043, -10.5, "cool", 0, "vibe", 0), ("sun", 1105, -11, "calypso", 4, "mari", .135), ("storm", 1175, -10.5, "heist", 0, "duo", 0), ("died", 1288, -11.5, "amb", 4, "fid", .17), ("ship", 1384, -10, "march", 0, "horn", 0), ("cat", 1510, -10.5, "none", 0, None, 0), ("record", 1535, -10, "polka", 4, "acc", 0), ("home", 1652, -10, "calypso", 0, "duo", 0), ("never", 1758, -10.5, "cool", 0, "vibe", .14)]
+s = Score(T, 39, CH, ["Eb", "Ab", "Bb7", "Eb", "Cm", "Ab", "Bb7", "Eb"], P); SECTIONS = s.sections
+
+
+def render():
+    k = s.k; s.play({"hook": (92, 1), "never": (1792, 1759)}); s.ouch(112, .85, .3); s.up(240, .07); s.ouch(330, .7); s.sting(383, .8, .15); s.ouch(536, .7); s.up(606, .06); s.up(680, .07); s.roll(722, 8); s.sting(738, .7); s.roll(760, 4, .05); s.ouch(812, .8, .3); s.drip(838, 4); k.vb(fr(866), 63, .5); s.sting(938, .6, .15); s.up(1016, .05, k.pl); s.up(1090, .09, k.vb); s.up(1144, .07); s.sting(1258, .7, .2); s.ouch(1306, .8, .3); s.sting(1464, .8); s.sting(1522, .85); s.fan(1592, .75); s.fan(1680, .7); s.up(1736, .08); s.wah(1801, .5); s.end(); return finish(k)

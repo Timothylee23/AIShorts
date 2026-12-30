@@ -1,0 +1,21 @@
+# Sound effects for the parachuting beaver short. Levels in LU relative to the voice.
+from cuekit import *
+
+globals().update(desk())
+B(0, 134, "old aeroplane", props(D(0, 134), 85), -15); B(978, 1012, "high wind", gale(D(978, 1012)), -20); B(1228, 1352, "cabin", props(D(1228, 1352), 70), -25); B(1352, 1476, "valley wind", gale(D(1352, 1476)), -26); B(1600, 1746, "campfire", fire(D(1600, 1746)), -20); B(1476, 1600, "pond", water(D(1476, 1600)), -23)
+for a, z in ((134, 490), (780, 978), (1012, 1228)): B(a, z, "Idaho outdoors", air(D(a, z), .8, .05), -26)
+R([26 + 11 * i for i in range(9)], "out they go", lambda i: whoosh(.25), -10, .4); R([33 + 11 * i for i in range(9)], "parachute pops", lambda i: cloth(.16), -8, .4); E(60, "wheee", squeak(700, 1300, .3), -5, .2); E(108, "aeroplane", whoosh(.6), -11)
+P(146, "question"); E(160, "why", squeak(600, 760, .18), -4); R((206, 214, 222), "hammering", lambda i: wood(300), -7, .3); R((240, 247, 254), "logs", lambda i: wood(150), -5, .4); E(262, "chomp", nibble(5), -4, .3); E(250, "oh no", gasp(), -7, .3); E(280, "sorry", squeak(500, 700, .16), -6, -.2)
+E(323, "map", rustle(.3), -6); W(340, "over there", .4, -9); E(394, "no roads", wood(200), -3); E(402, "ugh", grunt(120, .25), -9)
+R((424, 432, 440), "hooves", lambda i: hoof(.9), -8, .3); E(456, "mule", neigh(.9), -2, .2); R((460, 466, 472, 478), "kicking", lambda i: thud(80, .2), -6, .3); E(470, "beaver flies off", squeak(1000, 500, .3), -4)
+S(512); P(544, "idea", 620, -4); E(545, "bulb", ting(1900), -5); R([606 + 5 * i for i in range(12)], "packs thump down", lambda i: thud(100, .16), -9, .4); S(639)
+R((676, 689, 702, 715), "hammering", lambda i: wood(340), -5, .2); W(738, "thrown", .4, -8); E(760, "lands", thud(70, .3), -2); E(762, "pop", pop(300), -1); E(765, "sproing", sproing(.6), -6); E(772, "ha", talk(.3, 170), -10, -.3)
+W(786, "falling", .7, -9); E(812, "weights land", thud(50, .5), 0); E(840, "smile", ting(1500), -8); P(872, "question"); E(876, "gulp", glug(1, 380), -3, .2)
+E(949, "Geronimo", cheer(.7), -7); E(955, "cool click", tick(1900), -5); G(952); E(966, "wink", ting(2100), -8); E(996, "whee", squeak(700, 1200, .35), -3)
+E(1016, "box opens", thud(80, .25), -3); R((1022, 1028), "climbs out", lambda i: squeak(620 + 80 * i, 800, .1), -5); E(1050, "caught", cloth(.2), -6); W(1058, "again", .5, -9); E(1082, "bump", thud(70, .3), -2); W(1094, "again", .5, -9)
+walk(1132, 1172, 9); E(1158, "sigh", groan(.45, 260, 170), -3, -.2); R((1186, 1194, 1202), "paws", lambda i: step(.5), -7); E(1209, "back in the box", thud(110, .2), -3, -.3); Q(1200, p=.3)
+S(1269); E(1282, "comfy", cloth(.25), -6, -.3); E(1298, "ahh", squeak(500, 360, .3), -6, -.3); R((1298, 1305, 1312), "ladies arrive", lambda i: pop(500 + 70 * i), -5, .4); G(1322, "hearts", -8); E(1336, "wink", ting(2000), -7, -.3)
+R((1360, 1378, 1397, 1420, 1440), "parachutes", lambda i: cloth(.2), -10, .5); R((1388, 1412, 1433, 1456), "whee", lambda i: squeak(700 + 60 * i, 1000, .2), -9, .5); S(1450); E(1466, "hooray", cheer(.8), -8)
+R((1482, 1494, 1508, 1522), "gnawing", lambda i: nibble(5), -5, .4); R((1488, 1514), "log", lambda i: wood(140), -6, .3); S(1572); R((1550, 1584), "splash", lambda i: splash(.3), -9, .4)
+P(1617, "story"); R((1630, 1642, 1655), "telling it", lambda i: squeak(520 + 60 * i, 700, .12), -7, -.3); R((1680, 1686), "question", lambda i: pop(420), -5, .3); E(1694, "huh", squeak(500, 620, .14), -4, .3); E(1716, "sigh", groan(.4, 260, 180), -4, -.3); E(1734, "crackle", leaves(.2), -8)
+render = out(C)

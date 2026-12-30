@@ -1,0 +1,23 @@
+# Sound effects for the escaped pigs short. Levels in LU relative to the voice.
+from cuekit import *
+
+globals().update(desk())
+for a, z in ((0, 230), (439, 601), (773, 919), (1117, 1458), (1561, 1679)): B(a, z, "countryside", air(D(a, z), .8, .05), -26)
+B(230, 312, "lorry", engine(D(230, 312), 34, .7), -16); B(484, 529, "river", water(D(484, 529)), -18); B(711, 773, "town goes crazy", murmur(D(711, 773)), -20); B(773, 919, "press", murmur(D(773, 919)), -22); B(1041, 1117, "supporters", murmur(D(1041, 1117)), -20); B(1679, 1738, "cinema", murmur(D(1679, 1738)), -25)
+E(24, "oink", oink(150, .2, 2), -1, -.2); E(44, "oink", oink(180, .18, 1), -2, .3); E(72, "bacon sign", wood(190), -3); E(86, "squeal", squeal(700, .4), -3); E(105, "nope", carhorn(.3), -7); R((114, 124), "harrumph", lambda i: oink(140, .2, 1), -2, .3)
+P(155); E(166, "oink", oink(140, .2, 1), -2, .3); P(173); E(184, "oink", oink(200, .18, 1), -2, -.3); E(200, "tiny oink", oink(230, .14, 2), -4); E(268, "sign", wood(180), -4); E(276, "uh-oh", oink(170, .2, 2), -4); E(314, "brakes", squeak(900, 700, .3), -7); S(299)
+R((362, 370, 378, 386), "trotters", lambda i: step(.7), -7, .2); E(392, "squeeze", squeak(500, 900, .3), -3); E(400, "pop", pop(300), -1); E(412, "pop again", pop(340), -2); B(414, 438, "running", feet(D(414, 438), 9), -9); E(416, "hey", talk(.35, 150), -4, -.4); E(426, "oink", oink(190, .16, 2), -3, .4)
+R((444, 451, 458), "trotters", lambda i: step(.7), -8, .2); E(465, "skid", skid(.35), -5); E(476, "gulp", glug(1, 300), -4); E(486, "splash", splash(.6), -6); R((506, 517), "paddling", lambda i: splash(.4), -6, .4); E(504, "snort", snort(.25), -5)
+B(530, 576, "galloping", feet(D(530, 576), 9), -10); R((564, 580), "into the bushes", lambda i: leaves(.4), -3, .3); S(580); E(594, "hidden oink", lp(oink(160, .2, 1), 800), -3, .3)
+R((618, 650), "poster", lambda i: rustle(.25), -5, .4); R((622, 654), "hammer", lambda i: wood(300), -4, .4); E(688, "outlaw", oink(110, .3, 1), -1); E(700, "neigh", neigh(.6), -10, .4); E(716, "newspaper", rustle(.3), -5); E(749, "crazy", cheer(1.1), -4); E(734, "oink", oink(170, .2, 2), -5)
+R([778 + 7 * i for i in range(8)], "cameras", lambda i: shutter(), -7, .5); S(778); P(865); P(893); R([842 + 9 * i for i in range(8)], "cameras", lambda i: shutter(), -8, .5); R((850, 880), "reporting", lambda i: talk(.4, 160 + 50 * i), -11, .4)
+S(927); E(945, "hmph", grunt(100, .3), -5); E(974, "chuckle", talk(.35, 100), -7); P(982, "thinking"); E(1000, "sizzle", leaves(.7), -5, .3); E(1018, "gulp", glug(1, 200), -4)
+E(1046, "supporters", cheer(1.), -5); R((1062, 1078, 1094), "chant", lambda i: cheer(.4), -7, .4); E(1092, "oink", oink(190, .18, 2), -4)
+R([1118 + 8 * i for i in range(7)], "days", lambda i: rustle(.1), -9, .2); R((1124, 1136, 1148, 1160), "searching", lambda i: step(.8), -10, .4); E(1156, "peekaboo", oink(200, .14, 1), -1, -.3); E(1168, "ducks down", leaves(.25), -5, -.3)
+E(1204, "gasp", gasp(), -3, -.4); P(1200); R((1218, 1230, 1242, 1254, 1266), "munching", lambda i: munch(.15), -1, .15); E(1262, "happy oink", oink(160, .22, 2), -1, .2)
+R((1292, 1300, 1310, 1316, 1330), "spaniels", lambda i: bark(330 + 40 * (i % 2)), -3, .4); E(1328, "bush shakes", leaves(.4), -4, .3); E(1340, "found", squeal(650, .35), -3, .3); E(1378, "dart gun", pop(200), -1, -.3); E(1407, "pfft", whoosh(.2), -5)
+E(1420, "boing", boing(.45), 2, .2); E(1430, "not impressed", oink(120, .3, 1), -2, .3); E(1444, "dart lands", tick(1200), -5, -.3); E(1450, "vet", gasp(), -7, -.4)
+S(1470); E(1494, "cash", rustle(.25), -5); R((1500, 1504, 1508), "coins", lambda i: clang(2300 + 100 * i, .2), -7, .3); E(1524, "saved", cheer(1.), -4); E(1534, "oink oink", oink(190, .2, 3), -2)
+S(1568); E(1590, "contented", oink(120, .3, 1), -4, -.3); R((1612, 1622, 1632, 1642), "years", lambda i: rustle(.12), -9); E(1654, "ting", ting(1500), -7); E(1666, "sigh", snort(.35), -5, .3)
+B(1680, 1700, "projector", clockwork(D(1680, 1700), .06), -13); E(1686, "poster", rustle(.25), -6); E(1695, "applause", cheer(1.), -6); P(1760, "dream", 360); E(1766, "sizzle", leaves(.6), -8, .3); E(1783, "tummy", bear(55, .5, .3), -4); E(1800, "no bacon", carhorn(.3), -6); E(1812, "sob", whine(300, .5), -4); E(1840, "far-off oink", oink(200, .18, 2), -2, .5)
+render = out(C)

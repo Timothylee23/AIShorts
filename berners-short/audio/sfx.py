@@ -1,0 +1,21 @@
+# Sound effects for the London prank short. Levels in LU relative to the voice.
+from cuekit import *
+
+globals().update(desk())
+for a, z in ((0, 286), (520, 1086)): B(a, z, "London street", murmur(D(a, z)), -29 if a == 0 else -25)
+B(372, 520, "early birds", air(D(372, 520), .9, 0.), -26); B(675, 766, "tradesmen", murmur(D(675, 766)), -19); B(949, 1086, "crush", murmur(D(949, 1086)), -17); B(1086, 1264, "crowd", murmur(D(1086, 1264)), -21); B(1264, 1336, "night crowd", murmur(D(1264, 1336)), -21); B(286, 372, "candle", fire(D(286, 372)), -30)
+S(10); E(36, "handshake", cloth(.15), -7); S(32); E(66, "chuckle", talk(.35, 150), -8, -.3); E(121, "one week", stamp(), -3); E(134, "ha!", talk(.3, 110), -8, .3); E(164, "arrow", pop(360), -6); walk(152, 230, 12, -12); S(234)
+R((290, 298, 306, 314, 322, 330), "quill", lambda i: pen(.22), -4, .2); R([340 + 3 * i for i in range(10)], "letters pour down", lambda i: rustle(.13), -5, .5); E(350, "giggle", talk(.4, 210), -6)
+E(379, "church clock", bell(330, 1.4), -7); walk(386, 420, 11, -10); R((435, 439, 443), "knock", lambda i: wood(210), 0, .05); E(464, "door", creak(.25), -6, .2); E(486, "no thank you", talk(.5, 240), -6, .3); E(505, "oh", talk(.2, 110), -9, -.3)
+R((537, 541), "knock", lambda i: wood(210), -1); E(546, "gasp", gasp(), -5, .3); R((568, 571, 574, 577), "knock", lambda i: wood(200 + 15 * i), -1, .3); R((570, 580), "more sweeps", lambda i: pop(320), -6, .4)
+R(range(584, 616, 5), "horse", lambda i: hoof(.9), -8, .3); E(618, "whoa", neigh(.6), -5, -.4); E(622, "coal", crumble(.5), -4, .3); S(598); S(652); R((640, 654, 668), "wobbling cakes", lambda i: squeak(500, 640, .2), -8, .4); E(662, "careful", gasp(), -8)
+R((686, 712, 742), "marching in", lambda i: stamp(), -5, .4); E(696, "chop", axe(), -4, -.3); E(722, "slap of fish", splat(.4), -3, .3); R((735, 750), "bakers", lambda i: pop(420), -6, .3); S(695); S(721); S(750)
+R([772 + 4 * i for i in range(15)], "tarts", lambda i: plop(300 + 14 * i, .12), -6, .4); S(814); E(824, "gasp", gasp(), -4); E(838, "one slides off", splat(.4), -4, .3)
+R((852, 862, 872), "heave", lambda i: grunt(110, .2), -8, .4); E(881, "piano dropped", thud(55, .5), 0); E(883, "jangle", clang(330, 1.), -5); E(910, "slow bell", bell(180, 1.4), -7); E(937, "wrong house", talk(.45, 120), -6, .3); E(941, "scream", squeal(800, .35), -6)
+P(959); P(980); R((986, 992, 998), "dancing feet", lambda i: step(1.), -6, .3); E(1027, "street full", wood(180), -3); E(1040, "shouting", cheer(1.1), -5); R((1012, 1030, 1056, 1070), "shouts", lambda i: talk(.25, 130 + 40 * i), -8, .5); E(1060, "crash", clang(400, .6), -6, .4); E(1074, "horse", neigh(.7), -8, -.4)
+S(1102); E(1110, "ahem", grunt(110, .3), -6); S(1144); E(1160, "outrage", gasp(), -4); R(range(1190, 1228, 5), "carriage", lambda i: hoof(.9), -7, .3); S(1200); E(1232, "horse", neigh(.7), -4, -.3); E(1240, "your lordship", cheer(.8), -8)
+E(1290, "nine o'clock", bell(300, 1.5), -8); S(1288); E(1312, "weary groan", groan(.5, 200, 140), -5); E(1380, "curtain", cloth(.25), -5); E(1394, "giggle", talk(.45, 220), -5); R((1410, 1415, 1420), "letters", lambda i: rustle(.14), -7, .4); E(1438, "it was him", ting(1300), -5)
+S(1477); R((1494, 1508, 1522, 1536), "laughing", lambda i: talk(.35, 190 + 20 * i), -4, .2); E(1552, "falls over", thud(80, .35), -2, .3); E(1566, "wheeze", squeak(700, 400, .4), -5, .3); E(1578, "snort", snort(.25), -4, .3)
+walk(1588, 1630, 11, -9); R((1592, 1606), "whistling", lambda i: squeak(1200, 1500, .22), -7); S(1598); R((1636, 1642, 1648, 1654, 1660), "years", lambda i: rustle(.12), -8, -.3); E(1680, "book", thud(110, .25), -3, .3)
+E(1711, "page", rustle(.3), -5); E(1739, "I did it", stamp(), -1); E(1750, "tut tut", talk(.35, 240), -9); E(1806, "none", wood(200), -4); E(1786, "sigh", groan(.45, 300, 200), -4, -.3); E(1849, "one tart", plop(330), -3); E(1866, "munch", munch(.15), -1, -.2); E(1878, "munch", munch(.15), -2, -.2)
+render = out(C)

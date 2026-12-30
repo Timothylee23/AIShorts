@@ -1,0 +1,12 @@
+# Original score in E minor for "The Whale They Blew Up": beach guitar with a straight face, before and after a very large bang.
+from compose import *
+CH = {"Em": (40, [59, 64, 67]), "Am": (45, [60, 64, 69]), "B7": (47, [59, 63, 69]), "G": (43, [59, 62, 67]), "C": (36, [60, 64, 67])}
+T = [(76, 2), (79, 1), (83, 1), (82, 1), (83, 1), (79, 2), (81, 2), (84, 1), (83, 1), (81, 1), (79, 1), (76, 2), (75, 1), (78, 1), (81, 1), (78, 1), (83, 1), (81, 1), (78, 2), (76, 1), (79, 1), (78, 1), (75, 1), (76, 4),
+     (79, 2), (83, 1), (86, 1), (83, 2), (79, 2), (76, 2), (79, 1), (84, 1), (83, 2), (79, 2), (78, 1), (81, 1), (83, 1), (87, 1), (86, 2), (83, 2), (79, 1), (78, 1), (76, 1), (71, 1), (76, 4)]
+P = [("hook", 0, -9.5, "cool", 0, "gtr", 0), ("size", 143, -10.5, "strut", 0, None, 0), ("bury", 272, -10.5, "heist", 0, "gtr", 0), ("nobody", 360, -11, "sneak", 0, None, 0), ("highway", 414, -10, "march", 4, "horn", 0), ("rocks", 476, -10.5, "strut", 0, None, .14), ("dyn", 545, -10.5, "none", 0, None, 0), ("plan", 584, -10, "cool", 4, "gtr", 0), ("crates", 724, -10, "heist", 0, "duo", 0), ("crowd", 830, -10.5, "calypso", 4, "acc", 0), ("three", 955, -11, "none", 0, None, 0), ("beauty", 1046, -11, "none", 4, None, 0), ("rain", 1100, -10.5, "none", 0, None, 0), ("ran", 1158, -9.5, "hoe", 0, "gtr", .104), ("car", 1192, -10.5, "none", 0, None, 0), ("new", 1300, -11, "amb", 0, None, 0), ("lucky", 1358, -10, "calypso", 4, "mari", 0), ("still", 1404, -11, "sneak", 0, None, 0), ("gulls", 1486, -11, "amb", 4, "vibe", 0), ("later", 1552, -10.5, "cool", 0, "gtr", 0), ("shovels", 1660, -10, "calypso", 4, "duo", 0)]
+s = Score(T, 40, CH, ["Em", "Am", "B7", "Em", "G", "C", "B7", "Em"], P); SECTIONS = s.sections
+
+
+def render():
+    k = s.k; s.play({"hook": (88, 1), "later": (1574, 1553)}); s.ouch(104, .8, .3); s.sting(247, .55, .12); s.up(545, .05, k.pl); s.sting(561, .9, .3); s.sting(800, .8, .15); [(k.timp(fr(f), 40, .8), k.stab(fr(f), [59 + i, 64 + i, 67 + i], .6, .2)) for i, f in enumerate((965, 989, 1013))]; s.roll(1030, 8, .05)
+    k.pad(fr(1062), fr(1100), [43, 55, 59, 62, 67, 74], .55, .15); k.arp(fr(1066), (67, 71, 74, 79, 83, 86, 91), .1, .5, .8, k.gl); s.down(1108, .09, .55); s.ouch(1122, .8); k.sneak(1128, 1156, .11, .7); k.pad(fr(1197), fr(1234), [40, 52, 58, 64], .5, .2); s.ouch(1237, 1.0, .3); s.wah(1268, .5); s.up(1379, .07); s.wah(1462, .5); s.drip(1516, 5); s.ouch(1583, .75); s.up(1690, .07); s.end(); return finish(k)

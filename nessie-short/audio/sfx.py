@@ -1,0 +1,23 @@
+# Sound effects for the Loch Ness short. Levels in LU relative to the voice.
+from cuekit import *
+
+globals().update(desk())
+for a, z in ((0, 270), (398, 499), (1246, 1318), (1614, 1758)): B(a, z, "loch", water(D(a, z)), -25)
+for a, z in ((0, 141), (398, 499)): B(a, z, "birds", air(D(a, z), .5, .1), -29)
+B(270, 331, "crowd", murmur(D(270, 331)), -21); B(499, 549, "crowd waits", murmur(D(499, 549)), -28); B(850, 962, "night", bush_night(D(850, 962)), -25); B(962, 1017, "crowd", murmur(D(962, 1017)), -22)
+S(12); walk(18, 60, 11, -11); E(76, "ta-da", ting(1500), -8); S(97); E(107, "something out there", bear(60, .7, .4), -8, .4); R([152 + 5 * i for i in range(6)], "prints", lambda i: plop(260), -8, .4); E(178, "gasp", gasp(), -2, -.3); E(222, "huge", thud(50, .5), -2); Q(230, L=-5)
+R((276, 288, 300), "newspapers", lambda i: rustle(.2), -6, .4); E(293, "panic", cheer(1.1), -5); E(310, "shriek", squeal(850, .4), -8, .4); S(355); E(376, "proud", grunt(150, .25), -8)
+R((412, 420), "plaster", lambda i: splat(.3), -5, .3); E(440, "crate", wood(150), -3, .3); E(454, "stamp", stamp(), -2, .3); E(488, "off it goes", hoot(.3, 480), -10, .4)
+R(range(502, 548, 8), "tick tock", lambda i: tick(1300 if i % 2 else 1000), -5, .1); R((556, 570, 584), "studying", lambda i: pen(.25), -8, .3); E(595, "results", stamp(), -3); E(607, "uh-oh", gasp(), -6, -.3)
+E(652, "arrives", thud(50, .5), -1); E(664, "hippo", bear(55, .8, .7), 1); E(674, "mouth", splat(.3), -7); E(692, "hmm", bear(70, .3, .5), -4); E(696, "wrong", carhorn(.35), -6); S(747); E(756, "just a foot", thud(110, .2), -5); P(768); E(776, "dusty", leaves(.25), -7)
+S(814); E(824, "umbrella", wood(280), -4); E(832, "swish", whoosh(.2), -9)
+R((858, 868, 878, 888, 898), "tiptoe", lambda i: step(.6), -8, .3); R((914, 930, 944), "STAMP", lambda i: thud(60, .3), 1, .1); R((915, 931, 945), "mud", lambda i: splat(.35), -5, .1); E(952, "snigger", talk(.3, 260), -7, -.2)
+R((966, 980, 994), "laughter", lambda i: cheer(.6), -4, .5); R((972, 986, 1000), "ha ha", lambda i: talk(.35, 200 + 30 * i), -7, .4); E(1006, "groan", groan(.45, 220, 150), -5)
+E(1030, "hmph", grunt(120, .3), -5); E(1036, "idea", ting(1400), -6); E(1102, "we'll give them", talk(.5, 125), -9, -.3); E(1134, "evil chuckle", talk(.5, 95), -5, -.3)
+E(1172, "submarine", toy(700, .2), -5); E(1202, "down it goes", fall_down(.3, 900, 500), -8); E(1218, "squish", splat(.4), -3); E(1230, "sproing", sproing(.4), -7); G(1222)
+E(1250, "launch", splash(.5), -5, -.3); R((1264, 1276, 1288), "ripples", lambda i: plop(330), -9, .3); E(1300, "camera", shutter(), 1); E(1306, "click", ting(1900), -8)
+E(1346, "hand over", rustle(.2), -5); E(1362, "gasp", gasp(), -3, .3); E(1396, "hand over", rustle(.2), -5); E(1411, "gasp", gasp(), -2, .4); E(1416, "phone", phone(.4), -9, .4)
+B(1432, 1460, "printing press", clockwork(D(1432, 1460), .1), -13); E(1451, "famous", cheer(1.), -6); R((1444, 1464, 1482, 1500), "cameras", lambda i: shutter(), -7, .5)
+R([1520 + 4 * i for i in range(10)], "years fly by", lambda i: rustle(.1), -9, .3); E(1577, "ahem", grunt(140, .25), -5); E(1588, "giggle", talk(.4, 230), -5); E(1624, "ruler", wood(300), -4, .3); E(1648, "one foot", pop(420), -5); E(1656, "squeak", toy(900, .15), -4)
+B(1682, 1746, "clockwork", clockwork(D(1682, 1746), .1), -9); R((1684, 1692), "winding", lambda i: creak(.2, 120, 200), -5); E(1722, "duck", quack(420, .16), 0, .4); E(1736, "quack", quack(460, .14), -1, .4)
+render = out(C)

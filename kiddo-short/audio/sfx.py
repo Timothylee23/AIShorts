@@ -1,0 +1,23 @@
+# Sound effects for the airship cat short. Levels in LU relative to the voice.
+from cuekit import *
+
+globals().update(desk())
+B(0, 94, "airship", props(D(0, 94), 60), -20); B(145, 268, "crowd", murmur(D(145, 268)), -24); B(569, 713, "airship", props(D(569, 713), 60), -23); B(1288, 1306, "airship", props(D(1288, 1306), 60), -18); B(1308, 1384, "wind", gale(D(1308, 1384)), -19)
+for a, z in ((94, 145), (352, 569), (713, 880), (1043, 1105), (1175, 1288)): B(a, z, "cabin", props(D(a, z), 52), -28)
+B(880, 1043, "swell", sea(D(880, 1043), .7), -20); B(1384, 1535, "sea", sea(D(1384, 1535), .4), -23); B(1105, 1175, "high air", air(D(1105, 1175), .3, 0.), -27)
+S(10); E(100, "furious", meow(560, .7), 1); E(122, "hiss", leaves(.35), -4); E(132, "yowl", meow(430, .5), -1); E(184, "size", wood(210), -5); R((180, 214, 236), "ooh", lambda i: cheer(.6), -9, .4)
+S(293); E(302, "prrt", meow(520, .3), -4); E(324, "excuse me", meow(380, .55), 0); E(355, "engines", engine(.8, 40, .5), -10); E(383, "yowl", meow(600, .6), 0); R((392, 400, 408), "claws", lambda i: nibble(4), -6, .3)
+E(424, "howl", meow(420, .55), 1); E(441, "cry", whine(800, .5), -3); R(range(456, 520, 6), "tearing around", lambda i: step(.8), -7, .5); E(466, "yowl", meow(640, .4), -1, .4); E(480, "crash", clang(500, .5), -6, -.4); E(496, "yowl", meow(520, .4), -1, -.4); E(508, "bonk", wood(220), -5, .4)
+E(528, "yowl next door", meow(500, .7), -4, .5); E(546, "argh", groan(.5, 220, 300), -5); S(526)
+E(598, "radio", radio(.5), -4); R((610, 616, 620, 626, 632, 638), "morse", lambda i: blip(880, (.05, .12)[i % 2]), -8); S(656); R((672, 678, 684, 692), "morse", lambda i: blip(880, (.12, .05)[i % 2]), -9)
+E(724, "tuning", radio(.4), -6, .3); S(728); E(763, "yowl", meow(580, .6), -3, .4); E(766, "shout", talk(.5, 180), -8, -.3); R((785, 797, 810), "yowl", lambda i: meow(480 + 60 * i, .35), -4, .4); E(836, "beep", blip(1000, .7), -5); E(858, "ahem", grunt(130, .25), -7, -.3)
+E(886, "stuffed in the bag", cloth(.3), -3); E(892, "muffled yowl", lp(meow(430, .5), 900), -2); B(906, 948, "rope", creak(D(906, 948), 60, 80), -13); E(930, "splash", splash(.6), -6); E(952, "mrow", lp(meow(520, .4), 1100), -3)
+R((972, 990, 1008), "waves", lambda i: splash(.9), -4, .4); E(988, "too rough", wood(210), -4); E(1000, "yowl", meow(600, .4), -3); W(1018, "back up", .5, -6); E(1024, "pulley", squeak(700, 1100, .3), -7)
+P(1062, "hmm", 360); E(1066, "sniff", snort(.2), -8); E(1086, "oh", meow(620, .25), -3); B(1090, 1104, "purr", purr(D(1090, 1104)), -8); G(1088, "hearts"); B(1108, 1172, "purr", purr(D(1108, 1172)), -13); R((1142, 1150, 1158, 1166), "washing", lambda i: slurp(.12), -4, .1)
+P(1184); P(1190); R((1200, 1212, 1224), "tapping the glass", lambda i: ting(1300), -9, -.3); E(1228, "thunder", thunder(1.2), -7); E(1234, "knows", meow(460, .3), -3, .3); E(1250, "correct", ting(1900), -4, .3); E(1258, "wrong", carhorn(.25), -8, -.3)
+E(1300, "engines cough", putt(.5), -4); E(1308, "stop", thud(70, .4), -3); S(1302); W(1338, "wind", .7, -7); S(1350); E(1366, "uh-oh", meow(360, .4), -5)
+S(1394); E(1426, "ship", horn(1.0), -4, .4); R([1462 + 7 * i for i in range(5)], "jump", lambda i: jump(), -7, .3); R([1474 + 7 * i for i in range(5)], "thump", lambda i: thud(90, .2), -7, .3); E(1482, "hooray", cheer(.7), -9)
+E(1520, "even the cat", meow(480, .35), 0); E(1523, "wink", ting(2000), -7); E(1562, "pen on map", pen(.8), -7); E(1586, "record", cheer(.9), -6); E(1592, "ting", ting(1800), -4)
+E(1674, "famous", cheer(1.), -6); R((1660, 1682, 1698), "cameras", lambda i: shutter(), -7, .5); E(1712, "door", wood(170), -7, -.3); E(1738, "aww", talk(.35, 240), -8, -.3); B(1738, 1758, "purr", purr(D(1738, 1758)), -8); B(1760, 1794, "purr", purr(D(1760, 1794)), -14)
+P(1768, "dream"); E(1793, "no", carhorn(.25), -7); E(1806, "mrow", meow(350, .4), -1); R((1828, 1846), "snooze", lambda i: snore(.5), -6, .1)
+render = out(C)

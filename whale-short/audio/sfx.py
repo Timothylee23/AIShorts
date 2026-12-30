@@ -1,0 +1,22 @@
+# Sound effects for the exploding whale short. Levels in LU relative to the voice.
+from cuekit import *
+
+globals().update(desk())
+for a, z in ((0, 414), (724, 1100), (1192, 1358), (1404, 1750)): B(a, z, "sea", sea(D(a, z), .5), -24)
+for a, z in ((414, 545), (1100, 1192), (1358, 1404)): B(a, z, "outdoors", air(D(a, z), .5, .1), -27)
+B(830, 955, "crowd", murmur(D(830, 955)), -23); R((14, 48, 734, 770, 1494, 1500, 1508), "seagulls", lambda i: gull(.45), -9, .5); Q(60); P(100, "bad idea", 340, -4); E(108, "fuse", leaves(.3), -8, .2)
+P(169); P(214); R((222, 234, 246), "flies", lambda i: fly(.4), -9, .4); E(248, "yuck", urp(.4), -4, .4); E(254, "pee-yew", talk(.35, 210), -8, -.3)
+R((278, 288, 298), "shovel", lambda i: rustle(.25), -5, -.3); E(312, "wave", surf(1.2), -5); E(340, "wave again", surf(1.2), -6); Q(316, p=-.4)
+E(364, "saw wobble", sproing(.5), -8, .2); R((372, 378, 384), "nope", lambda i: pop(260), -5, .5); S(423); R((429, 455), "present", lambda i: stamp(), -8, .3)
+R((484, 492), "hmm", lambda i: talk(.2, 110), -11, .3); E(525, "knock on rock", wood(420), -5); E(546, "fuse", leaves(.3), -4); E(559, "bang", boom(3), 1); E(562, "rubble", crumble(.6), -5)
+E(588, "chalk", pen(.4), -5, -.2); E(632, "pieces", pop(380), -4); E(655, "tiny", squeak(900, 1200, .12), -6); R((677, 685), "gulls", lambda i: gull(.35), -6, .4); E(700, "clipboard", pen(.25), -8, .3)
+R([730 + 6 * i for i in range(12)], "crates stack up", lambda i: wood(170 + 8 * i), -6, .3); S(795, L=-3); S(864); E(870, "aww", cheer(.6), -11); P(902)
+R((965, 989, 1013), "beep", lambda i: blip(700 + 100 * i, .25), -4, 0.); E(1040, "plunger", creak(.25), -3, .3); E(1047, "click", tick(900), 0, .3)
+E(1052, "the big one", boom(6, 48), 6); E(1056, "blast", thunder(1.8), 1); E(1080, "sand falls", crumble(.7), -9); G(1080, "beautiful", -10)
+R([1112 + 5 * i for i in range(9)], "splats", lambda i: splat(.5), -4, .5); Q(1116); E(1130, "scream", squeal(800, .4), -6, .3)
+B(1158, 1192, "running", feet(D(1158, 1192), 9), -8); R((1164, 1174, 1184), "splat", lambda i: splat(.5), -4, .5); E(1168, "aaah", squeal(700, .5), -7, -.3)
+E(1204, "incoming", fall_down(1.0, 1500, 300), -4); E(1237, "smash", thud(45, .6), 5); E(1238, "metal", clang(300, 1.0), 0); E(1239, "glass", glassy(1700), -4); E(1240, "splat", splat(1.), -1); E(1262, "hubcap", clang(900, .6), -8, .4); E(1282, "car horn dies", carhorn(.4), -8)
+Q(1306, p=-.3); E(1316, "tag", pop(420), -4); E(1340, "drip", plop(300), -5); E(1373, "phew", cheer(.8), -6); E(1379, "zero", ting(1700), -5)
+W(1412, "smoke clears", .8, -9); Q(1450); E(1462, "still there", wood(180), -3); E(1474, "squelch", splat(.3), -6); R((1512, 1518, 1524), "crickets", lambda i: squeak(3000, 3300, .12), -12, .4); S(1515); E(1534, "facepalm", stamp(), -7)
+R([1564 + 4 * i for i in range(10)], "whale after whale", lambda i: thud(60, .2), -8, .5); E(1586, "oh no", gasp(), -2); R((1668, 1682, 1704, 1722), "digging", lambda i: rustle(.28), -4, .4); E(1690, "no dynamite", carhorn(.3), -7); E(1714, "aww", groan(.4, 240, 170), -7)
+render = out(C)

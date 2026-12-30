@@ -1,0 +1,22 @@
+# Sound effects for the mailed children short. Levels in LU relative to the voice.
+from cuekit import *
+
+globals().update(desk())
+for a, z in ((0, 156), (567, 797), (889, 1055), (1422, 1519), (1699, 1880)): B(a, z, "small town", air(D(a, z), .8, 0.), -26)
+for a, z in ((156, 435), (499, 567), (1328, 1422), (1519, 1699)): B(a, z, "post office", murmur(D(a, z)), -31)
+B(1055, 1166, "mail train", chuff(D(1055, 1166), 6), -14); B(1166, 1267, "inside the train", chuff(D(1166, 1267), 5), -23); B(1267, 1328, "night", bush_night(D(1267, 1328)), -27)
+S(6); W(37, "stamp flies in", .2, -8); E(43, "stamped", stamp(), 1); E(50, "hey", talk(.25, 330), -6); S(82); E(125, "true", ting(1500), -5); E(136, "yay", talk(.3, 340), -8); E(185, "parcel post", wood(210), -4)
+R([206 + 9 * i for i in range(5)], "parcels", lambda i: thud(100, .2), -5, .3); E(240, "big ones", thud(60, .35), -3, .3); E(294, "eggs", rustle(.2), -6, -.3); E(302, "cluck", quack(500, .1), -7, -.3); E(339, "bees", rustle(.2), -7, .3); B(340, 364, "bees", fly(D(340, 364)), -12)
+E(368, "rule book", rustle(.3), -6); R((376, 386), "tick", lambda i: pen(.15), -7, .2); E(407, "babies?", gasp(), -3, -.3); P(410, "question", 380); P(452, "thinking"); R((464, 470, 476), "adding up", lambda i: tick(1400), -7, .2); E(482, "ding", ting(1900), -3)
+E(503, "baby on the scale", clang(420, .4), -6); E(512, "coo", squeak(520, 700, .25), -5); E(535, "needle", creak(.25, 120, 200), -8); E(548, "under the limit", ting(1700), -3); E(556, "coo", squeak(600, 820, .2), -6)
+R((584, 588, 592), "coins", lambda i: clang(2300 + 100 * i, .2), -5, .3); E(622, "insured", stamp(), -4); E(660, "sign here", pen(.3), -7); E(666, "handed over", cloth(.2), -5); E(674, "uh", talk(.2, 120), -8, .3); E(682, "coo", squeak(560, 800, .22), -5)
+walk(698, 796, 11, -9); R((716, 740), "whistling", lambda i: squeak(1100, 1400, .25), -8); S(726); E(762, "grandma", gasp(), -4, .4); E(774, "coo", squeak(600, 860, .2), -4); S(803); E(842, "pen on map", pen(.9), -7, -.1); S(870)
+S(901); E(932, "five", talk(.25, 360), -5); P(930); R((963, 968, 973, 978), "stamps", lambda i: stamp(), -3, .3); P(1008); E(1030, "ticket", rustle(.2), -6, .3); E(1044, "bargain", ting(1800), -5)
+E(1068, "whistle", hoot(.5, 560), -4); E(1112, "whee", talk(.35, 350), -6, -.3); E(1140, "whistle", hoot(.3, 600), -8); S(1102); S(1202); E(1212, "cousin", talk(.3, 140), -8, -.3); E(1236, "giggle", talk(.3, 340), -6, .3)
+R((1284, 1288, 1292), "knock", lambda i: wood(220), -3, .1); E(1295, "door", creak(.25), -6, .2); E(1300, "oh my", gasp(), -4, .3); G(1302, "hug"); E(1306, "delivered", ting(1500), -7)
+E(1340, "into the bag", cloth(.3), -4); E(1352, "help", talk(.25, 340), -6, .2); E(1368, "no", carhorn(.3), -6); E(1430, "hello", talk(.25, 130), -10); G(1450, "trust"); E(1487, "family photo", shutter(), -2); E(1494, "frame", wood(240), -5)
+walk(1522, 1536, 7, -7); S(1531); E(1540, "harrumph", grunt(90, .4), -3, -.2); E(1584, "coo", squeak(560, 760, .2), -5, .3); E(1601, "banned", stamp(), 3); E(1610, "waah", whine(700, .4), -6, .3)
+R(range(1628, 1668, 6), "sneaking", lambda i: step(.5), -8, .3); E(1650, "shh", leaves(.2), -8); E(1671, "no kids", thud(70, .35), 0); E(1684, "aww", groan(.35, 420, 320), -6)
+E(1704, "parcel dropped", thud(80, .3), -2, .2); S(1728); E(1746, "rattle", clang(700, .4), -6, .3); E(1766, "damaged", crumble(.4), -4, .3); E(1774, "sigh", groan(.4, 280, 190), -5, -.3)
+E(1802, "parcel", thud(100, .2), -6, .3); R((1813, 1830, 1848), "waaah", lambda i: whine(620 + 60 * i, .5), 0, .15); E(1840, "panic", gasp(), -6, -.4); E(1862, "waaah", whine(760, .4), -1, .2)
+render = out(C)

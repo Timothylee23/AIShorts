@@ -1,0 +1,21 @@
+# Sound effects for the penguin general short. Levels in LU relative to the voice.
+from cuekit import *
+
+globals().update(desk())
+for a, z in ((0, 236), (415, 716), (802, 922), (1020, 1118), (1258, 1456), (1558, 1936)): B(a, z, "outdoors", air(D(a, z), .7, .05), -27)
+B(300, 415, "military show crowd", murmur(D(300, 415)), -24); B(1828, 1936, "ranks", murmur(D(1828, 1936)), -32)
+E(26, "salute", cloth(.12), -5); E(36, "honk", squawk(330, .3), -2); E(29, "heels", stamp(), -4); P(100); R((112, 120), "flap", lambda i: flap(.2), -8, .3); E(180, "zoo sign", wood(230), -5); E(206, "penguin friends", squawk(420, .2), -9, .5); E(222, "honk", squawk(360, .22), -7)
+E(250, "1972", wood(200), -4); R(range(302, 412, 11), "boots", lambda i: stamp(), -11, .3); E(352, "sign", wood(240), -6); E(400, "cheer", cheer(.8), -9)
+G(444, "love", -10, .8); E(452, "aww", talk(.35, 190), -9, -.3); E(462, "honk", squawk(400, .25), -4, .2)
+E(504, "adopted", stamp(), -3); E(566, "salute", cloth(.12), -7); E(572, "honk", squawk(350, .28), -2); G(573)
+R(range(592, 622, 9), "guards arrive", lambda i: stamp(), -9, .3); E(660, "inspection", pen(.3), -8, -.2); E(696, "medal", ting(1800), -3); E(703, "hooray", cheer(.9), -6); E(710, "honk", squawk(380, .3), -4)
+R((725, 747, 774), "rank stripe", lambda i: ting(1400 + 200 * i), -3, .2); R((731, 753, 782), "honk", lambda i: squawk(340 + 40 * i, .2), -4); R((726, 748, 775), "hop", lambda i: boing(.25), -10)
+S(852); E(884, "statue", thud(60, .4), -2, .3); G(890, "bronze shine"); E(906, "honk of approval", squawk(330, .35), -3)
+E(989, "the king agrees", stamp(), -4); Q(996); E(1001, "honk", squawk(420, .3), -3, .2); E(1035, "sword drawn", clang(2600, .5), -6, -.3); E(1045, "tap", ting(2200), -4, -.2); E(1070, "tap", ting(2300), -4, .2); W(1062, "over the head", .3, -8); E(1086, "honk", squawk(300, .25), -5)
+E(1134, "letter", rustle(.35), -5, .3); E(1160, "clears throat", grunt(120, .3), -8, -.3); E(1200, "qualified", stamp(), -2, .2); E(1207, "nod", squawk(360, .16), -5)
+E(1240, "brigadier", ting(2000), -3); E(1248, "honk", squawk(400, .25), -3); E(1293, "major general", cheer(1.), -5); E(1302, "honk", squawk(300, .4), -1); E(1300, "salute", stamp(), -4)
+R(range(1336, 1410, 8), "waddle", lambda i: step(.6), -7, .4); E(1414, "suspicious honk", squawk(280, .4), -1); R((1428, 1442), "waddle", lambda i: step(.6), -8); E(1436, "gulp", glug(1, 300), -8, .4)
+S(1520); R((1490, 1502), "question", lambda i: pop(480), -8, .5); E(1534, "offended", squawk(460, .3), -2); R((1570, 1577, 1584), "pop in", lambda i: pop(400 + 60 * i), -5, .5); R((1663, 1677, 1691), "medal hops along", lambda i: ting(1500 + 250 * i), -4, .5); E(1698, "honk", squawk(380, .3), -4, .4)
+R(range(1714, 1762, 7), "little feet", lambda i: step(.4), -10, .3); E(1766, "peep", toy(900, .2), -2, -.2); E(1784, "peep peep", toy(1000, .16), -4, -.2); E(1804, "push-ups? no", carhorn(.25), -9, .3); E(1816, "peep", toy(860, .25), -3, -.2)
+E(1839, "whole army salutes", stamp(), 0); E(1846, "tiny peep", toy(950, .3), 1); R((1870, 1886), "wings", lambda i: flap(.18), -8, .2); E(1910, "peep!", toy(1100, .2), 0)
+render = out(C)

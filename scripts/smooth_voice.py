@@ -18,7 +18,7 @@ def spoken_years(s):
     ones = "x one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(); tens = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()
     two = lambda n: ones[n] if n < 20 else tens[n // 10] + ("-" + ones[n % 10] if n % 10 else "")
     s = re.sub(r"\b(17|18|19|20)([1-9]\d)\b", lambda m: two(int(m[1])) + " " + two(int(m[2])), s)
-    return s.replace("Chassenée", "Shassenay").replace("CIA", "C.I.A.")
+    return s.replace("Olav", "Oolav").replace("Heter", "Heeter").replace("Chassenée", "Shassenay").replace("CIA", "C.I.A.")
 
 
 SAY = lambda s: spoken_years(s).replace("1957", "nineteen fifty-seven").replace("1880", "eighteen eighty").replace("Detlie", "Detly").replace("1942", "nineteen forty-two").replace("1859", "eighteen fifty-nine").replace("1876", "eighteen seventy-six").replace("Crijnssen", "Krynesen").replace("Cutlar", "Cutler").replace("20th of March", "twentieth of March").replace("1980", "nineteen eighty").replace("1904", "nineteen oh four").replace("1967", "nineteen sixty-seven").replace("1955", "nineteen fifty-five").replace("St. Louis", "Saint Louis").replace("1992", "nineteen ninety-two").replace("2003", "two thousand and three").replace("1932", "nineteen thirty-two").replace("1942", "nineteen forty-two").replace("exciting, a fence", "exciting... A fence")
@@ -61,11 +61,20 @@ def split(x, lines):
 
 
 P = []; own = {}
-for g in a.groups.split(","):
-    i, j = (int(v) for v in (g.split("-") * 2)[:2]); ls = L[i - 1:j]
+
+
+def take(i, j):
+    """lines i..j in one breath; where two lines run together with no clean pause, record them as two takes instead"""
+    ls = L[i - 1:j]
     x = resample_poly(np.asarray(tts.create(firm(" ".join(SAY(l["text"]) for l in ls)), voice=a.voice, speed=a.speed, trim=False, lang="en-us", is_phonemes=True)[0], np.float64), SR, 24000)
     if a.natural: x *= .08 / np.sqrt(np.mean(x[np.abs(x) > .01] ** 2))
-    p, natural = split(x, ls); P += p; own.update({i + k: max(v, .2) for k, v in enumerate(natural)}); print(g, "natural pauses", [round(v, 2) for v in natural]); assert all(v > .08 for v in natural), "no clean pause found: split this group"
+    p, natural = split(x, ls)
+    if natural and min(natural) <= .08:
+        k = i + int(np.argmin(natural)); print(f"{i}-{j}: no clean pause after line {k}, recorded as two takes"); take(i, k); take(k + 1, j); return
+    P.extend(p); own.update({i + k: max(v, .2) for k, v in enumerate(natural)}); print(f"{i}-{j}", "natural pauses", [round(v, 2) for v in natural])
+
+
+for g in a.groups.split(","): take(*(int(v) for v in (g.split("-") * 2)[:2]))
 d = np.array([len(p) / SR - .08 for p in P]); n = len(L); gap = lambda s: s[1:] - s[:-1] - d[:-1]; assert n == len(P), "groups must cover every line"
 if a.fresh:
     beat = {int(k): float(v) for k, v in (q.split(":") for q in a.pauses.split(",") if q)}

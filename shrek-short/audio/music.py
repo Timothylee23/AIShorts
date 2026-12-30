@@ -1,0 +1,11 @@
+# Original score in D for "The Sheep Who Skipped Six Haircuts": lazy hill-country fiddle and music box that slowly goes showbiz.
+from compose import *
+CH = {"D": (38, [62, 66, 69]), "G": (43, [59, 62, 67]), "A7": (45, [61, 64, 67]), "Bm": (47, [59, 62, 66])}
+T = [(74, 2), (78, 1), (81, 1), (79, 1), (78, 1), (74, 2), (79, 1), (83, 1), (81, 1), (79, 1), (78, 2), (76, 2), (73, 1), (76, 1), (79, 1), (76, 1), (81, 1), (79, 1), (76, 2), (78, 1), (76, 1), (74, 1), (73, 1), (74, 4),
+     (83, 2), (81, 1), (78, 1), (74, 2), (78, 2), (79, 2), (83, 1), (81, 1), (79, 2), (74, 2), (76, 1), (78, 1), (79, 1), (81, 1), (83, 1), (81, 1), (79, 2), (78, 1), (81, 1), (79, 1), (76, 1), (74, 4)]
+P = [("hook", 0, -13.5, "sneak", 0, None, 0), ("farm", 108, -10, "trot", 0, "fid", 0), ("trim", 164, -9.5, "hoe", 0, "country", 0), ("missing", 272, -11, "strut", 0, None, 0), ("found", 340, -11, "amb", 4, "vibe", 0), ("huge", 427, -10, "strut", 0, None, .15), ("ogre", 506, -11, "sneak", 0, None, 0), ("shrek", 566, -9.5, "polka", 0, "acc", 0), ("six", 608, -10.5, "calypso", 4, "mari", 0), ("watch", 701, -10, "march", 0, "band", 0), ("live", 782, -10, "cool", 0, "vibe", 0), ("snip", 845, -9.5, "hoe", 2, "fid", .108), ("sixty", 880, -11, "none", 0, None, 0), ("normal", 935, -11, "sneak", 0, None, 0), ("suits", 994, -10, "cool", 4, "mari", 0), ("star", 1072, -9.5, "calypso", 0, "duo", .114), ("pm", 1137, -10, "march", 0, "horn", 0), ("berg", 1172, -10.5, "clock", 4, "bell", 0), ("money", 1290, -11.5, "amb", 0, "box", 0), ("sixteen", 1360, -11, "amb", 4, "fid", .16), ("putoff", 1411, -10.5, "strut", 0, None, .14), ("famous", 1507, -9.5, "polka", 0, "country", 0)]
+s = Score(T, 38, CH, ["D", "G", "A7", "D", "Bm", "G", "A7", "D"], P); SECTIONS = s.sections
+
+
+def render():
+    s.play({"found": (386, 341), "putoff": (1460, 1412)}); s.sting(82, .7, .2); s.up(142, .07); s.ouch(318, .75); s.ouch(393, .85); s.ouch(551, .7); s.sting(588, .95); s.up(674, .05); s.fan(748, .7); s.up(805, .06, s.k.vb); s.sting(871, .8); s.sting(903, .85, .3); s.drip(978, 4); s.sting(1046, .7, .15); s.fan(1098, .75); s.sting(1150, .7, .15); s.up(1255, .06); s.up(1324, .08); s.up(1385, .08); s.wah(1464, .5); s.fan(1532, .8); s.end(); return finish(s.k)
